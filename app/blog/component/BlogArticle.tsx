@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const tableClass =
@@ -1105,6 +1106,14 @@ export default function BlogArticle() {
           <span aria-hidden="true">·</span>
           <span>Small business websites</span>
         </div>
+        <Image
+          src="/images/small-business-website-cost-uk-photo.jpg"
+          alt="Laptop displaying a website analytics dashboard"
+          width={1600}
+          height={1140}
+          preload
+          className="mt-7 h-auto w-full rounded-2xl object-cover"
+        />
         <h1 className="mt-5 text-3xl font-bold leading-snug text-[#102A56] md:text-4xl">
           Small Business Website Cost UK: How Much Should You Pay in 2026?
         </h1>
