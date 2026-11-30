@@ -22,7 +22,7 @@ const packages: Package[] = [
   {
     name: "Essential",
     className: "Economy",
-    price: "£395",
+    price: "£245",
     icon: BriefcaseBusiness,
     featured: false,
     description:
@@ -38,7 +38,7 @@ const packages: Package[] = [
   {
     name: "Growth Partner",
     className: "Business",
-    price: "£695",
+    price: "£545",
     icon: Rocket,
     featured: true,
     description:
@@ -55,7 +55,7 @@ const packages: Package[] = [
   {
     name: "Accelerator",
     className: "First Class",
-    price: "£995",
+    price: "£845",
     icon: Crown,
     featured: false,
     description:

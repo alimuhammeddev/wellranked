@@ -183,7 +183,7 @@ export default function PricingComparison() {
           </span>
 
           <h2 className="mt-3 text-2xl font-bold text-[#102A56] md:text-3xl lg:text-4xl">
-            See exactly what's included
+            See exactly what is included
           </h2>
 
           <p className="mt-2 md:text-lg leading-8 text-gray-600">
@@ -205,7 +205,7 @@ export default function PricingComparison() {
                     Essential
                   </h3>
 
-                  <p className="mt-1 text-3xl font-bold text-[#145EEE]">£395</p>
+                  <p className="mt-1 text-3xl font-bold text-[#145EEE]">£245</p>
 
                   <span className="text-gray-500">/month</span>
                 </th>
@@ -219,7 +219,7 @@ export default function PricingComparison() {
                     Growth Partner
                   </h3>
 
-                  <p className="mt-1 text-3xl font-bold">£695</p>
+                  <p className="mt-1 text-3xl font-bold">£545</p>
 
                   <span className="text-white">/month</span>
                 </th>
@@ -229,7 +229,7 @@ export default function PricingComparison() {
                     Accelerator
                   </h3>
 
-                  <p className="mt-1 text-3xl font-bold text-[#145EEE]">£995</p>
+                  <p className="mt-1 text-3xl font-bold text-[#145EEE]">£845</p>
 
                   <span className="text-gray-500">/month</span>
                 </th>

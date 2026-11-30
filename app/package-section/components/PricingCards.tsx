@@ -24,7 +24,7 @@ const packages: Package[] = [
   {
     name: "WellRanked Essential",
     tagline: "Professional Online Presence",
-    price: "£395",
+    price: "£245",
     icon: BriefcaseBusiness,
     featured: false,
     bestFor: "Sole traders, new businesses & small firms",
@@ -44,7 +44,7 @@ const packages: Package[] = [
   {
     name: "Growth Partner",
     tagline: "Your Outsourced Marketing Department",
-    price: "£695",
+    price: "£545",
     icon: Rocket,
     featured: true,
     bestFor: "Busy business owners",
@@ -69,7 +69,7 @@ const packages: Package[] = [
   {
     name: "Accelerator",
     tagline: "More Visibility. More Leads. More Growth.",
-    price: "£995",
+    price: "£845",
     icon: Crown,
     featured: false,
     bestFor: "Businesses ready to scale",
