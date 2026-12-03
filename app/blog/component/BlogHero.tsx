@@ -8,6 +8,7 @@ interface BlogPost {
   category: string;
   date: string;
   href: string;
+  icon: string;
 }
 
 const articles: BlogPost[] = [
@@ -18,6 +19,16 @@ const articles: BlogPost[] = [
     category: "Small business websites",
     date: "Nov 10, 2026",
     href: "/blog/small-business-website-cost-uk",
+    icon: "£",
+  },
+  {
+    title: "SEO for Small Businesses in the UK: The Complete 2026 Guide",
+    excerpt:
+      "A practical four-part guide to technical SEO, on-page SEO, local SEO and authority for UK small businesses, with a realistic 12-month timeline and a complete 2026 checklist.",
+    category: "Search & local SEO",
+    date: "Nov 30, 2026",
+    href: "/blog/seo-for-small-business-uk",
+    icon: "SEO",
   },
 ];
 
@@ -80,7 +91,7 @@ export default function BlogHero() {
                   aria-hidden="true"
                   className="relative mt-8 inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-white/25 bg-white/15 text-2xl font-bold text-white"
                 >
-                  £
+                  {article.icon}
                 </div>
               </div>
 
