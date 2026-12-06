@@ -12,34 +12,50 @@ const solutions = [
   {
     title: "Website Build & Management",
     image: "/images/websitebuild.PNG",
+    description:
+      "A custom, mobile-friendly website built to showcase your services, attract visitors, and turn them into enquiries. We keep it secure and up to date.",
   },
   {
     title: "AI Customer Response Assistant",
     image: "/images/airesponse.PNG",
+    description:
+      "Give customers quick, helpful answers around the clock. The AI assistant handles common questions and routine requests so no enquiry gets overlooked.",
   },
   {
     title: "Local SEO & Google Visibility",
     image: "/images/seo.PNG",
+    description:
+      "Help nearby customers find you with local keyword targeting, stronger search visibility, and ongoing tracking of your rankings and results.",
   },
   {
     title: "Google Business Profile Management",
     image: "/images/googlebusiness.PNG",
+    description:
+      "Keep your Google profile accurate and engaging with updated business details, fresh photos and posts, and insights into how customers find you.",
   },
   {
     title: "Review Management & Reputation Management",
     image: "/images/googlereview.PNG",
+    description:
+      "Encourage happy customers to leave reviews, respond to feedback, and build the strong online reputation that helps new customers choose you.",
   },
   {
     title: "Unlimited Business Graphics",
     image: "/images/graphics.PNG",
+    description:
+      "Get polished, on-brand graphics for promotions, campaigns, and everyday business needs, ready to use across your digital channels.",
   },
   {
     title: "3 Social Media Graphics Posts per Week",
     image: "/images/social.PNG",
+    description:
+      "Keep your social channels active with three custom-designed posts each week, created to showcase your business and engage your audience.",
   },
   {
     title: "Email Marketing & Ads Management on Accelerator",
     image: "/images/email.PNG",
+    description:
+      "Nurture your audience with targeted email campaigns and reach new customers through managed Meta and Google ads, with performance tracked.",
   },
 ].map((item, i) => ({ ...item, color: ACCENTS[i % ACCENTS.length] }));
 
@@ -121,7 +137,7 @@ export default function SolutionSection() {
           <div className="pointer-events-none absolute left-1/2 top-0 bottom-0 hidden w-px -translate-x-1/2 border-l-2 border-dashed border-[#102A56]/20 md:block" />
 
           <div className="space-y-14 md:space-y-20">
-            {solutions.map(({ title, image, color }, index) => {
+            {solutions.map(({ title, image, color, description }, index) => {
               const isLeft = index % 2 === 0;
               return (
                 <motion.div
@@ -189,8 +205,7 @@ export default function SolutionSection() {
                       </h3>
 
                       <p className="mt-2 text-sm md:text-base leading-relaxed text-[#5B5646]">
-                        Fully managed by our team, so you can focus on running
-                        the business while this quietly runs itself.
+                        {description}
                       </p>
 
                       <div
