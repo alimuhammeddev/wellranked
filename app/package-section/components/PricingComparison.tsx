@@ -3,6 +3,12 @@ import Reveal from "../../components/Reveal";
 
 const comparison = [
   {
+    feature: "Business & CRM automation",
+    essential: true,
+    growth: true,
+    accelerator: true,
+  },
+  {
     feature: "Custom Website",
     essential: true,
     growth: true,
