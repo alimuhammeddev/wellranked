@@ -1,64 +1,36 @@
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
-import Reveal from "../../components/Reveal";
+import PageHero from "../../components/ui/PageHero";
+import Accent from "../../components/ui/Accent";
+import { ButtonLink } from "../../components/ui/Button";
 
 export default function PackagesHero() {
   return (
-    <section className="relative overflow-hidden bg-white">
-      <div
-        className="absolute inset-0"
-        style={{
-          backgroundImage: `
-      linear-gradient(rgba(20,94,238,.08) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(20,94,238,.08) 1px, transparent 1px)
-    `,
-          backgroundSize: "60px 60px",
-          opacity: 1,
-        }}
-      />
-      <Reveal
-        duration={0.5}
-        className="relative max-w-7xl mx-auto py-24 md:mt-16 mt-10 lg:px-0 md:px-5 px-5"
-      >
-        <div>
-          <div className="flex justify-center">
-            <span className="inline-flex rounded-full bg-blue-50 border tracking-[0.18em] border-[#145EEE] text-[#145EEE] px-4 py-2 text-sm font-semibold">
-              Packages & Pricing
-            </span>
-          </div>
-          <h1 className="mt-3 text-3xl font-extrabold text-center leading-tight text-[#102A56] lg:text-6xl md:text-5xl">
-            Simple marketing packages{" "}
-            <span className="text-[#145EEE]">
-              built for busy business owners.
-            </span>
-          </h1>
-
-          <p className="mt-3 text-center md:text-2xl leading-8 text-gray-600">
-            Choose the level of support your business needs. Every package is
-            designed to remove stress, improve trust and help your business
-            become easier to find and easier to choose.
-          </p>
-
-          <div className="mt-8 flex flex-col mx-auto justify-center gap-4 sm:flex-row">
-            <div className=" bg-[#145EEE] rounded-full">
-              <Link
-                href="/growth-audit"
-                className="flex items-center justify-center gap-2 rounded-full px-8 py-4 font-semibold text-white"
-              >
-                Book Your Free Growth Audit
-                <ArrowRight size={18} />
-              </Link>
-            </div>
-
-            <Link
-              href="#pricing"
-              className="rounded-full border border-[#145EEE] bg-white px-8 py-4 text-center font-semibold text-[#145EEE] transition"
-            >
-              Compare Packages
-            </Link>
-          </div>
-        </div>
-      </Reveal>
-    </section>
+    <PageHero
+      crumb="Growth Packages"
+      eyebrow="Packages & pricing"
+      watermark="Pricing"
+      title={
+        <>
+          Simple marketing packages{" "}
+          <Accent>built for busy business owners.</Accent>
+        </>
+      }
+      intro={
+        <p>
+          Choose the level of support your business needs. Every package is
+          designed to remove stress, improve trust and help your business become
+          easier to find and easier to choose.
+        </p>
+      }
+      actions={
+        <>
+          <ButtonLink href="/growth-audit" size="lg">
+            Book Your Free Growth Audit
+          </ButtonLink>
+          <ButtonLink href="#compare" variant="outline" size="lg">
+            Compare Packages
+          </ButtonLink>
+        </>
+      }
+    />
   );
 }

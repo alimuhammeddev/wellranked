@@ -1,25 +1,15 @@
-import {
-  ArrowRight,
-  BadgeCheck,
-  Clock3,
-  Headphones,
-  TrendingUp,
-  LucideIcon,
-} from "lucide-react";
-import Link from "next/link";
+import RevealText from "../../components/ui/RevealText";
+import { BadgeCheck, Check, Clock3, Headphones, TrendingUp } from "lucide-react";
 import Reveal from "../../components/Reveal";
+import Eyebrow from "../../components/ui/Eyebrow";
+import Accent from "../../components/ui/Accent";
+import { ButtonLink } from "../../components/ui/Button";
 
-interface Feature {
-  title: string;
-  description: string;
-  icon: LucideIcon;
-}
-
-const features: Feature[] = [
+const features = [
   {
     title: "Built for Small Businesses",
     description:
-      "Every strategy is designed around the needs of local businesses, sole traders and growing SMEs. No unnecessary complexity just practical marketing that works.",
+      "Every strategy is designed around the needs of local businesses, sole traders and growing SMEs. No unnecessary complexity, just practical marketing that works.",
     icon: BadgeCheck,
   },
   {
@@ -42,129 +32,61 @@ const features: Feature[] = [
   },
 ];
 
-function Perforation({ position }: { position: number }) {
-  return (
-    <div
-      className="absolute left-0 right-0 z-10"
-      style={{ top: `${position}%` }}
-    >
-      <div className="absolute -left-3 h-6 w-6 -translate-y-1/2 rounded-full bg-white" />
-      <div className="absolute -right-3 h-6 w-6 -translate-y-1/2 rounded-full bg-white" />
-      <div className="mx-4 border-t-2 border-dashed border-white" />
-    </div>
-  );
-}
-
-function FeatureTicket({
-  feature,
-  index,
-  rotate,
-}: {
-  feature: Feature;
-  index: number;
-  rotate: string;
-}) {
-  const Icon = feature.icon;
-
-  return (
-    <Reveal
-      className={`group relative w-full ${rotate} transition-transform duration-500 hover:rotate-0 hover:-translate-y-2`}
-      delay={index * 0.1}
-    >
-      <div className="relative overflow-visible rounded-[22px] bg-[#145EEE]">
-        {/* Punched corner holes */}
-        <div className="absolute left-3 top-3 h-2 w-2 rounded-full bg-white" />
-        <div className="absolute right-3 top-3 h-2 w-2 rounded-full bg-white" />
-
-        {/* Icon + title section */}
-        <div className="px-6 pb-8 pt-7">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white">
-            <Icon size={20} className="text-[#145EEE]" />
-          </div>
-
-          <h3 className="mt-4 text-[17px] font-bold leading-snug text-white">
-            {feature.title}
-          </h3>
-        </div>
-
-        <Perforation position={42} />
-
-        {/* Description section */}
-        <div className="relative px-6 pb-9 pt-5">
-          <p className="text-[14px] leading-relaxed text-white">
-            {feature.description}
-          </p>
-        </div>
-      </div>
-    </Reveal>
-  );
-}
+const promises = [
+  "Everything managed under one roof",
+  "Clear communication and transparent pricing",
+  "Designed specifically for UK SMEs",
+  "Long-term support as your business grows",
+];
 
 export default function WhyChooseUs() {
-  const rotations = [
-    "rotate-[-2deg]",
-    "rotate-[1.5deg]",
-    "rotate-[-1.5deg]",
-    "rotate-[2deg]",
-  ];
-
   return (
-    <section className="relative overflow-hidden bg-white md:py-24 py-16">
-      <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-5 md:px-5 lg:grid-cols-2 lg:px-0">
-        {/* Left */}
-        <Reveal
-          delay={0.15}
-        >
-          <span className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-4 py-2 font-semibold text-[#145EEE] text-sm tracking-[0.18em]">
-            Why Choose WellRanked
-          </span>
-
-          <h2 className="mt-4 text-2xl font-extrabold leading-tight text-[#102A56] lg:text-4xl md:text-3xl">
-            A Digital Partner That{" "}
-            <span className="text-[#145EEE]">Helps Your Business Grow.</span>
-          </h2>
-
-          <p className="mt-3 max-w-2xl md:text-lg leading-8 text-gray-600">
-            We don't just build websites or run marketing campaigns. We become
-            an extension of your business, helping you attract more customers,
-            build trust and create sustainable long-term growth.
-          </p>
-
-          <div className="mt-5 space-y-4">
-            {[
-              "Everything managed under one roof",
-              "Clear communication and transparent pricing",
-              "Designed specifically for UK SMEs",
-              "Long-term support as your business grows",
-            ].map((item) => (
-              <div key={item} className="flex items-center gap-3">
-                <BadgeCheck size={22} className="text-[#145EEE]" />
-                <span className="text-gray-700">{item}</span>
-              </div>
-            ))}
+    <section className="bg-paper section-y">
+      <div className="container-x grid gap-14 lg:grid-cols-12">
+        <Reveal className="lg:col-span-5">
+          <div className="lg:sticky lg:top-32">
+            <Eyebrow index="03">Why choose WellRanked</Eyebrow>
+            <h2 className="split-reveal mt-6 text-display-md font-semibold text-ink">
+              <RevealText>A digital partner that <Accent>helps your business grow.</Accent></RevealText>
+            </h2>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
+              We don&apos;t just build websites or run marketing campaigns. We
+              become an extension of your business, helping you attract more
+              customers, build trust and create sustainable long-term growth.
+            </p>
+            <ul className="mt-8 space-y-3">
+              {promises.map((item) => (
+                <li key={item} className="flex items-center gap-3 text-ink">
+                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand text-white">
+                    <Check size={13} strokeWidth={3} aria-hidden="true" />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <ButtonLink href="/contact" variant="dark" size="lg" className="mt-10">
+              Talk To WellRanked
+            </ButtonLink>
           </div>
-
-          <Link
-            href="/contact"
-            className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#145EEE] px-8 py-4 font-semibold text-white"
-          >
-            Talk To WellRanked
-            <ArrowRight size={18} />
-          </Link>
         </Reveal>
 
-        {/* Right */}
-        <div className="grid gap-6 sm:grid-cols-2">
-          {features.map((feature, index) => (
-            <FeatureTicket
-              key={feature.title}
-              feature={feature}
-              index={index}
-              rotate={rotations[index % rotations.length]}
-            />
+        <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+          {features.map(({ title, description, icon: Icon }, index) => (
+            <Reveal card
+              as="li"
+              key={title}
+              delay={(index % 2) * 0.06}
+              className={`group rounded-[1.75rem] bg-white p-8 transition-transform duration-500 ease-out-expo hover:-translate-y-1 ${index % 2 === 1 ? "sm:mt-12" : ""}`}
+            >
+              <span className="flex size-12 items-center justify-center rounded-2xl bg-mist text-brand transition-colors duration-500 group-hover:bg-brand group-hover:text-white">
+                <Icon size={20} aria-hidden="true" />
+              </span>
+              <h3 className="mt-10 text-xl font-semibold text-ink md:text-2xl">{title}</h3>
+              <p className="mt-3 leading-relaxed text-muted">{description}</p>
+            </Reveal>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
-};
+}

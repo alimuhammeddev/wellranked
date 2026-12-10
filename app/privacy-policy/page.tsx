@@ -1,3 +1,4 @@
+import RevealText from "../components/ui/RevealText";
 import type { ReactNode } from "react";
 import JsonLd from "../components/JsonLd";
 import { createBreadcrumbSchema, createPageMetadata } from "../seo";
@@ -22,10 +23,10 @@ function PolicySection({
   return (
     <section
       id={id}
-      className="scroll-mt-28 border-b border-slate-200 py-8 last:border-b-0"
+      className="scroll-mt-28 border-b border-ink/10 py-8 last:border-b-0"
     >
-      <h2 className="text-2xl font-semibold text-[#102A56]">{title}</h2>
-      <div className="mt-4 space-y-4 leading-7 text-slate-600">{children}</div>
+      <h2 className="split-reveal text-2xl font-semibold text-ink"><RevealText>{title}</RevealText></h2>
+      <div className="mt-4 space-y-4 leading-7 text-muted">{children}</div>
     </section>
   );
 }
@@ -34,25 +35,25 @@ export default function PrivacyPolicyPage() {
   return (
     <section
       aria-labelledby="privacy-policy-title"
-      className="bg-white px-5 pb-20 pt-36"
+      className="bg-paper px-5 pb-24 pt-36 md:pt-44"
     >
       <JsonLd
         data={createBreadcrumbSchema("Privacy Policy", "/privacy-policy")}
       />
 
-      <div className="mx-auto max-w-4xl">
+      <div className="mx-auto max-w-3xl">
         <header className="mb-10">
-          <p className="font-semibold uppercase tracking-[0.18em] text-[#145EEE]">
+          <p className="font-semibold uppercase tracking-[0.18em] text-brand">
             WellRanked
           </p>
           <h1
             id="privacy-policy-title"
-            className="mt-3 text-4xl font-bold tracking-tight text-[#102A56] md:text-5xl"
+            className="split-reveal mt-3 text-display-lg font-semibold text-ink"
           >
-            Privacy &amp; Cookie Policy
+            <RevealText>Privacy &amp; Cookie Policy</RevealText>
           </h1>
-          <p className="mt-4 text-slate-500">Last updated: 9 November 2026</p>
-          <p className="mt-6 text-lg leading-8 text-slate-600">
+          <p className="mt-4 text-muted">Last updated: 9 November 2026</p>
+          <p className="mt-6 text-lg leading-8 text-muted">
             This policy explains how WellRanked handles personal information
             when you visit our website, contact us, or enquire about our
             services.
@@ -61,7 +62,7 @@ export default function PrivacyPolicyPage() {
 
         <nav
           aria-label="On this page"
-          className="mb-8 flex flex-wrap gap-x-6 gap-y-2 rounded-2xl bg-slate-50 p-5 text-[#145EEE]"
+          className="mb-8 flex flex-wrap gap-x-6 gap-y-2 rounded-2xl bg-white p-5 text-brand"
         >
           <a className="underline underline-offset-4" href="#privacy">
             Privacy Policy
@@ -71,10 +72,10 @@ export default function PrivacyPolicyPage() {
           </a>
         </nav>
 
-        <div className="divide-y divide-slate-200">
+        <div className="divide-y divide-ink/10">
           <div id="privacy">
-            <h2 className="border-b border-slate-200 pb-4 text-3xl font-bold text-[#102A56]">
-              Privacy Policy
+            <h2 className="split-reveal border-b border-ink/10 pb-4 text-display-sm font-semibold text-ink">
+              <RevealText>Privacy Policy</RevealText>
             </h2>
 
             <PolicySection id="who-we-are" title="1. Who we are">
@@ -91,7 +92,7 @@ export default function PrivacyPolicyPage() {
               <p>
                 For questions or requests about your personal data, contact{" "}
                 <a
-                  className="text-[#145EEE] underline underline-offset-2"
+                  className="text-brand underline underline-offset-2"
                   href={`mailto:${contactEmail}`}
                 >
                   {contactEmail}
@@ -281,7 +282,7 @@ export default function PrivacyPolicyPage() {
               <p>
                 To make a request, email{" "}
                 <a
-                  className="text-[#145EEE] underline underline-offset-2"
+                  className="text-brand underline underline-offset-2"
                   href={`mailto:${contactEmail}`}
                 >
                   {contactEmail}
@@ -335,7 +336,7 @@ export default function PrivacyPolicyPage() {
                 information is handled. You can also complain to the UK
                 Information Commissioner&apos;s Office (ICO) at{" "}
                 <a
-                  className="text-[#145EEE] underline underline-offset-2"
+                  className="text-brand underline underline-offset-2"
                   href="https://ico.org.uk/"
                   rel="noreferrer"
                   target="_blank"
@@ -359,8 +360,8 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <div id="cookies" className="pt-8">
-            <h2 className="border-b border-slate-200 pb-4 text-3xl font-bold text-[#102A56]">
-              Cookie Policy
+            <h2 className="split-reveal border-b border-ink/10 pb-4 text-display-sm font-semibold text-ink">
+              <RevealText>Cookie Policy</RevealText>
             </h2>
 
             <PolicySection
@@ -400,7 +401,7 @@ export default function PrivacyPolicyPage() {
             <PolicySection id="cookie-categories" title="3. Cookie categories">
               <ul className="list-disc space-y-2 pl-6">
                 <li>
-                  <strong className="text-[#102A56]">
+                  <strong className="text-ink">
                     Strictly necessary:
                   </strong>{" "}
                   technologies needed for a service or feature you request,
@@ -409,7 +410,7 @@ export default function PrivacyPolicyPage() {
                   requirements are met.
                 </li>
                 <li>
-                  <strong className="text-[#102A56]">
+                  <strong className="text-ink">
                     Analytics and performance:
                   </strong>{" "}
                   technologies that help understand visits, performance, and
@@ -417,7 +418,7 @@ export default function PrivacyPolicyPage() {
                   technologies are used.
                 </li>
                 <li>
-                  <strong className="text-[#102A56]">
+                  <strong className="text-ink">
                     Functional and preferences:
                   </strong>{" "}
                   technologies that remember optional settings or provide
@@ -425,7 +426,7 @@ export default function PrivacyPolicyPage() {
                   their purpose.
                 </li>
                 <li>
-                  <strong className="text-[#102A56]">
+                  <strong className="text-ink">
                     Advertising and targeting:
                   </strong>{" "}
                   technologies that support advertising measurement, audience
@@ -464,7 +465,7 @@ export default function PrivacyPolicyPage() {
                 providers, or legal requirements change. For questions about
                 cookies or personal information, contact{" "}
                 <a
-                  className="text-[#145EEE] underline underline-offset-2"
+                  className="text-brand underline underline-offset-2"
                   href={`mailto:${contactEmail}`}
                 >
                   {contactEmail}

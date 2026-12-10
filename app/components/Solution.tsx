@@ -1,231 +1,239 @@
 "use client";
 
-import { BadgeCheck, Pin } from "lucide-react";
-import { motion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import RevealText from "./ui/RevealText";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
-import Reveal from "./Reveal";
+import Link from "next/link";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useTransform,
+} from "motion/react";
+import { ArrowUpRight } from "lucide-react";
+import { services } from "../lib/services";
+import Eyebrow from "./ui/Eyebrow";
+import Accent from "./ui/Accent";
+import { TextLink } from "./ui/Button";
+import { StackCard, StackScope } from "./ui/Stack";
+import { stackItemClass, stackItemStyle } from "../lib/stack";
 
-const ACCENTS = ["#145EEE", "#145EEE", "#145EEE", "#145EEE"];
+const EASE = [0.16, 1, 0.3, 1] as const;
+const showcase = services.filter((service) => service.image);
+const COUNT = showcase.length;
+const pad = (n: number) => String(n).padStart(2, "0");
 
-const solutions = [
-  {
-    title: "Website Build & Management",
-    image: "/images/websitebuild.PNG",
-    description:
-      "A custom, mobile-friendly website built to showcase your services, attract visitors, and turn them into enquiries. We keep it secure and up to date.",
-  },
-  {
-    title: "AI Customer Response Assistant",
-    image: "/images/airesponse.PNG",
-    description:
-      "Give customers quick, helpful answers around the clock. The AI assistant handles common questions and routine requests so no enquiry gets overlooked.",
-  },
-  {
-    title: "Local SEO & Google Visibility",
-    image: "/images/seo.PNG",
-    description:
-      "Help nearby customers find you with local keyword targeting, stronger search visibility, and ongoing tracking of your rankings and results.",
-  },
-  {
-    title: "Google Business Profile Management",
-    image: "/images/googlebusiness.PNG",
-    description:
-      "Keep your Google profile accurate and engaging with updated business details, fresh photos and posts, and insights into how customers find you.",
-  },
-  {
-    title: "Review Management & Reputation Management",
-    image: "/images/googlereview.PNG",
-    description:
-      "Encourage happy customers to leave reviews, respond to feedback, and build the strong online reputation that helps new customers choose you.",
-  },
-  {
-    title: "Unlimited Business Graphics",
-    image: "/images/graphics.PNG",
-    description:
-      "Get polished, on-brand graphics for promotions, campaigns, and everyday business needs, ready to use across your digital channels.",
-  },
-  {
-    title: "3 Social Media Graphics Posts per Week",
-    image: "/images/social.PNG",
-    description:
-      "Keep your social channels active with three custom-designed posts each week, created to showcase your business and engage your audience.",
-  },
-  {
-    title: "Email Marketing & Ads Management on Accelerator",
-    image: "/images/email.PNG",
-    description:
-      "Nurture your audience with targeted email campaigns and reach new customers through managed Meta and Google ads, with performance tracked.",
-  },
-].map((item, i) => ({ ...item, color: ACCENTS[i % ACCENTS.length] }));
+const PIN_QUERY = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
 
+function subscribe(callback: () => void) {
+  const query = window.matchMedia(PIN_QUERY);
+  query.addEventListener("change", callback);
+  return () => query.removeEventListener("change", callback);
+}
+
+/**
+ * Services as a scroll-driven horizontal track, matching the How It Works
+ * journey. On desktop the section pins and vertical scrolling slides the
+ * cards sideways while a progress line and counter follow and the current
+ * card turns dark. On mobile (and with reduced motion) it is a swipeable
+ * row of cards. The layout switch is pure CSS, so nothing shifts on load.
+ */
 export default function SolutionSection() {
-  const [activeCard, setActiveCard] = useState(0);
-  const [showWatermark, setShowWatermark] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLOListElement>(null);
+  const [distance, setDistance] = useState(0);
+  const [active, setActive] = useState(0);
+  const pinned = useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(PIN_QUERY).matches,
+    () => false,
+  );
 
-  const scrollDirection = useRef<"up" | "down">("down");
-  const lastScrollY = useRef(0);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end end"],
+  });
+
+  // Hold briefly at both ends so the first and last cards can be read.
+  const travel = useTransform(scrollYProgress, [0.05, 0.95], [0, 1], { clamp: true });
+  const x = useTransform(travel, (v) => -v * distance);
+
+  useMotionValueEvent(travel, "change", (v) => {
+    const next = Math.min(COUNT - 1, Math.floor(v * COUNT));
+    setActive((current) => (current === next ? current : next));
+  });
 
   useEffect(() => {
-    lastScrollY.current = window.scrollY;
-
-    const handleScroll = () => {
-      const currentY = window.scrollY;
-      scrollDirection.current = currentY > lastScrollY.current ? "down" : "up";
-      lastScrollY.current = currentY;
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const lastIndex = solutions.length - 1;
-  const active = solutions[activeCard];
+    const track = trackRef.current;
+    if (!track) return;
+    const measure = () => setDistance(Math.max(0, track.scrollWidth - track.clientWidth));
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(track);
+    return () => observer.disconnect();
+  }, [pinned]);
 
   return (
     <section
-      className="relative md:py-20 py-16"
-      style={{
-        backgroundColor: "#FFFFFF",
-        backgroundImage:
-          "radial-gradient(rgba(16,42,86,0.06) 1px, transparent 1px)",
-        backgroundSize: "18px 18px",
-      }}
+      ref={sectionRef}
+      id="services-overview"
+      aria-labelledby="services-overview-title"
+      className="relative bg-paper lg:motion-safe:h-[520vh]"
     >
-      <div className="max-w-6xl mx-auto lg:px-0 md:px-5 px-5">
-        {/* Header */}
-        <Reveal
-          delay={0.15}
-          className="relative z-20 text-center max-w-3xl mx-auto"
-        >
-          <span className="inline-flex mx-auto items-center gap-1.5 rounded-full border border-[#145EEE] bg-blue-50 px-4 py-2 text-sm font-semibold text-[#145EEE] tracking-[0.18em]">
-            One Team. One Monthly Fee.
-          </span>
-
-          <h2 className="mt-6 text-2xl lg:text-4xl md:text-3xl font-bold leading-tight text-[#102A56]">
-            Everything, pinned to one board.
-          </h2>
-
-          <p className="mt-3 md:text-lg leading-8 text-gray-600">
-            Instead of hiring a developer, SEO specialist, designer, social
-            manager and ads expert separately,{" "}
-            <span className="font-semibold text-[#145EEE]">
-              WellRanked runs it all as one connected team
-            </span>{" "}
-            every piece working off the same plan.
-          </p>
-        </Reveal>
-
-        {/* Board */}
-        <div className="relative mt-16 md:mt-24">
-          {/* Fixed watermark */}
-          <div
-            className={`pointer-events-none fixed inset-0 z-0 flex items-center justify-center px-6 transition-opacity duration-300 ${
-              showWatermark ? "opacity-100" : "opacity-0"
-            }`}
-          >
-            <p
-              aria-hidden="true"
-              style={{ color: active.color, opacity: 0.14 }}
-              className="max-w-5xl text-center text-[46px] md:text-[76px] font-black italic leading-[0.9] tracking-tight select-none transition-colors duration-300"
+      <div className="section-y overflow-clip lg:motion-safe:sticky lg:motion-safe:top-0 lg:motion-safe:flex lg:motion-safe:h-svh lg:motion-safe:flex-col lg:motion-safe:justify-center lg:motion-safe:py-0 lg:motion-safe:pt-24">
+        {/* Heading */}
+        <div className="container-x grid items-end gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <Eyebrow index="05">One team. One monthly fee.</Eyebrow>
+            <h2
+              id="services-overview-title"
+              className="split-reveal mt-6 text-display-md font-semibold text-ink lg:motion-safe:mt-4 lg:motion-safe:text-[clamp(2rem,0.6rem+2.6vw,3.4rem)]"
             >
-              {active.title}
-            </p>
+              <RevealText>Everything your marketing needs, <Accent>under one roof.</Accent></RevealText>
+            </h2>
           </div>
-
-          {/* Center thread */}
-          <div className="pointer-events-none absolute left-1/2 top-0 bottom-0 hidden w-px -translate-x-1/2 border-l-2 border-dashed border-[#102A56]/20 md:block" />
-
-          <div className="space-y-14 md:space-y-20">
-            {solutions.map(({ title, image, color, description }, index) => {
-              const isLeft = index % 2 === 0;
-              return (
-                <motion.div
-                  key={title}
-                  className={`relative z-10 flex ${
-                    isLeft ? "justify-start" : "justify-end"
-                  }`}
-                  viewport={{ amount: 0.6, once: false }}
-                  onViewportEnter={() => {
-                    setActiveCard(index);
-                    setShowWatermark(index > 0);
-                  }}
-                  onViewportLeave={() => {
-                    if (index === 0 && scrollDirection.current === "up") {
-                      setShowWatermark(false);
-                    }
-                    if (
-                      index === lastIndex &&
-                      scrollDirection.current === "down"
-                    ) {
-                      setShowWatermark(false);
-                    }
-                  }}
-                >
-                  {/* Pin on the thread */}
-                  <div
-                    className="pointer-events-none absolute left-1/2 top-8 z-20 hidden h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full ring-4 ring-[#F3ECDD] md:block"
-                    style={{ backgroundColor: color }}
-                  />
-
-                  <Reveal
-                    className="relative w-full md:w-[47%]"
-                    delay={index * 0.06}
-                  >
-                    <motion.div
-                      initial={{ rotate: isLeft ? -1.5 : 1.5 }}
-                      whileHover={{ rotate: 0, y: -6 }}
-                      className="relative rounded-2xl bg-white p-3 shadow-[0_20px_45px_rgba(16,42,86,0.18)]"
-                    >
-                    {/* Washi tape */}
-                    <div
-                      className="absolute -top-3 left-8 h-6 w-16 -rotate-6 rounded-sm opacity-70"
-                      style={{ backgroundColor: color }}
-                    />
-
-                    {/* Photo */}
-                    {/* Photo */}
-                    <div className="relative w-full overflow-hidden rounded-lg">
-                      <Image
-                        src={image}
-                        alt={title}
-                        width={1200}
-                        height={800}
-                        className="w-full h-auto rounded-lg"
-                        loading="lazy"
-                        sizes="(max-width: 768px) 100vw, 47vw"
-                        quality={65}
-                      />
-                    </div>
-
-                    {/* Content */}
-                    <div className="px-2 pb-3 pt-5">
-                      <h3 className="text-lg md:text-xl font-bold leading-snug text-[#102A56]">
-                        {title}
-                      </h3>
-
-                      <p className="mt-2 text-sm md:text-base leading-relaxed text-[#5B5646]">
-                        {description}
-                      </p>
-
-                      <div
-                        className="mt-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold"
-                        style={{
-                          color,
-                          backgroundColor: `${color}1A`,
-                        }}
-                      >
-                        <BadgeCheck size={16} />
-                        Included
-                      </div>
-                    </div>
-                    </motion.div>
-                  </Reveal>
-                </motion.div>
-              );
-            })}
+          <div className="lg:col-span-4">
+            <p className="max-w-md text-lg leading-relaxed text-muted lg:motion-safe:text-[0.95rem]">
+              Instead of hiring a developer, SEO specialist, designer, social
+              manager and ads expert separately, WellRanked runs it all as one
+              connected team, every piece working off the same plan.
+            </p>
+            <TextLink href="/services-section" className="mt-5 lg:motion-safe:mt-3">
+              See all services
+            </TextLink>
           </div>
         </div>
+
+        {/* Progress line with a marker per service (desktop pinned only) */}
+        <div aria-hidden="true" className="container-x mt-[clamp(1.25rem,3svh,2.5rem)] hidden lg:motion-safe:block">
+          <div className="flex items-center gap-6">
+            <span className="relative block h-7 w-14 overflow-hidden font-display text-2xl font-semibold tabular-nums text-ink">
+              <AnimatePresence initial={false} mode="popLayout">
+                <motion.span
+                  key={active}
+                  initial={{ y: "100%" }}
+                  animate={{ y: 0 }}
+                  exit={{ y: "-100%" }}
+                  transition={{ duration: 0.5, ease: EASE }}
+                  className="absolute inset-0 leading-7"
+                >
+                  {pad(active + 1)}
+                </motion.span>
+              </AnimatePresence>
+            </span>
+            <div className="relative h-px flex-1 bg-ink/10">
+              <motion.div
+                style={{ scaleX: travel }}
+                className="absolute inset-0 origin-left bg-brand"
+              />
+              <div className="absolute inset-0 flex justify-between">
+                {showcase.map((service, i) => (
+                  <span
+                    key={service.id}
+                    className={`relative -top-[5px] size-[11px] rounded-full border transition-colors duration-500 ${
+                      i <= active ? "border-brand bg-brand" : "border-ink/20 bg-paper"
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+            <span className="font-display text-sm font-semibold tabular-nums text-muted">
+              {pad(COUNT)}
+            </span>
+          </div>
+        </div>
+
+        {/* Track */}
+        <StackScope total={COUNT}>
+        <motion.ol
+          ref={trackRef}
+          style={pinned && distance > 0 ? { x } : undefined}
+          className="container-x mt-12 flex flex-col lg:no-scrollbar lg:snap-x lg:snap-mandatory lg:flex-row lg:gap-6 lg:overflow-x-auto lg:pb-2 lg:will-change-transform lg:motion-safe:mt-[clamp(1.25rem,3svh,2.5rem)] lg:motion-safe:snap-none lg:motion-safe:overflow-visible lg:motion-safe:pb-0"
+        >
+          {showcase.map((service, index) => {
+            const isActive = pinned && index === active;
+            const isDone = pinned && index < active;
+            const Icon = service.icon;
+            return (
+              <li
+                key={service.id}
+                className={`group relative w-full shrink-0 lg:w-[26rem] lg:snap-start xl:w-[29rem] ${stackItemClass}`}
+                style={stackItemStyle(index)}
+              >
+                <StackCard index={index}>
+                <article
+                  className={`flex h-full flex-col overflow-hidden rounded-[1.75rem] border bg-white p-3 text-ink transition-colors duration-700 ease-out-expo ${
+                    isActive ? "border-brand" : "border-transparent"
+                  }`}
+                >
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-[1.25rem] bg-paper-2 lg:motion-safe:aspect-auto lg:motion-safe:h-[clamp(6.5rem,20svh,14rem)]">
+                    {service.image && (
+                      <Image
+                        src={service.image.src}
+                        alt={service.image.alt}
+                        fill
+                        sizes="(min-width: 1280px) 29rem, (min-width: 1024px) 26rem, (min-width: 768px) 24rem, 82vw"
+                        className={`object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.06] ${
+                          isActive ? "scale-[1.03]" : ""
+                        }`}
+                      />
+                    )}
+                    <span className="absolute left-3 top-3 flex size-10 items-center justify-center rounded-full bg-white text-ink">
+                      <Icon size={17} aria-hidden="true" />
+                    </span>
+                  </div>
+
+                  <div className="flex flex-1 flex-col px-3 pb-3 pt-5 md:px-4 lg:motion-safe:pt-4">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <h3 className="font-display text-[1.45rem] font-semibold leading-[1.1] tracking-[-0.035em] xl:text-[1.65rem]">
+                        {service.title}
+                      </h3>
+                      <span
+                        className={`font-display text-sm font-semibold tabular-nums transition-colors duration-700 ${
+                          isActive || isDone ? "text-brand" : "text-ink/30"
+                        }`}
+                      >
+                        {pad(index + 1)}
+                      </span>
+                    </div>
+                    <p
+                      className="mt-3 text-[0.95rem] leading-relaxed text-muted"
+                    >
+                      {service.summary}
+                    </p>
+                    <Link
+                      href={service.href}
+                      className="group/cta mt-auto inline-flex items-center gap-3 self-start pt-5 text-sm font-semibold text-ink lg:motion-safe:pt-4"
+                    >
+                      <span className="bg-[linear-gradient(currentColor,currentColor)] bg-size-[0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-500 ease-out-expo group-hover/cta:bg-size-[100%_1px]">
+                        {service.cta}
+                      </span>
+                      <span className="relative flex size-8 items-center justify-center overflow-hidden rounded-full bg-brand text-white">
+                        <ArrowUpRight
+                          size={15}
+                          aria-hidden="true"
+                          className="transition-transform duration-500 ease-out-expo group-hover/cta:translate-x-[150%] group-hover/cta:-translate-y-[150%]"
+                        />
+                        <ArrowUpRight
+                          size={15}
+                          aria-hidden="true"
+                          className="absolute -translate-x-[150%] translate-y-[150%] transition-transform duration-500 ease-out-expo group-hover/cta:translate-x-0 group-hover/cta:translate-y-0"
+                        />
+                      </span>
+                    </Link>
+                  </div>
+                </article>
+                </StackCard>
+              </li>
+            );
+          })}
+        </motion.ol>
+        </StackScope>
+
+        <p className="container-x mt-5 hidden text-sm text-muted lg:block lg:motion-safe:hidden">
+          Scroll sideways to see all {COUNT} services
+        </p>
       </div>
     </section>
   );

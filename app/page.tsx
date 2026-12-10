@@ -1,9 +1,12 @@
-
 import Hero from "./components/Hero";
+import TrustSection, { CommitmentMarquee } from "./components/Trust";
 import PainSection from "./components/Pain";
 import SolutionSection from "./components/Solution";
+import WhyUs from "./components/home/WhyUs";
+import Process from "./components/home/Process";
 import PackagesPreview from "./components/Packages";
-import TrustSection from "./components/Trust";
+import IndustriesGrid from "./industries/components/IndustriesGrid";
+import Insights from "./components/home/Insights";
 import FinalCTA from "./components/CTA";
 import JsonLd from "./components/JsonLd";
 import { createHomePageSchema, createPageMetadata } from "./seo";
@@ -12,39 +15,23 @@ const homeTitle = "Outsourced Marketing for UK Small Businesses | Wellranked";
 const homeDescription =
   "Your outsourced marketing department. Expert SEO, content and social media for UK small businesses, without the cost of an in-house team.";
 
-export const metadata = createPageMetadata(
-  homeTitle,
-  homeDescription,
-  "/",
-);
+export const metadata = createPageMetadata(homeTitle, homeDescription, "/");
 
 export default function Home() {
   return (
-    <section>
+    <>
       <JsonLd data={createHomePageSchema(homeTitle, homeDescription)} />
-      <div>
-        <Hero />
-      </div>
-
-      <div>
-        <PainSection />
-      </div>
-
-      <div>
-        <SolutionSection />
-      </div>
-
-      <div>
-        <PackagesPreview />
-      </div>
-
-      <div>
-        <TrustSection />
-      </div>
-
-      <div>
-        <FinalCTA />
-      </div>
-    </section>
+      <Hero />
+      <CommitmentMarquee />
+      <IndustriesGrid />
+      <PackagesPreview />
+      <TrustSection />
+      <PainSection />
+      <SolutionSection />
+      <WhyUs index="06" />
+      <Process index="07" />
+      <Insights />
+      <FinalCTA />
+    </>
   );
 }

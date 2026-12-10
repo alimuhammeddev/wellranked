@@ -1,11 +1,14 @@
+import LeadHighlight from "../../components/ui/LeadHighlight";
 import {
   BarChart3,
-  Building2,
   BriefcaseBusiness,
+  Building2,
   Layers3,
   TrendingUp,
 } from "lucide-react";
 import Reveal from "../../components/Reveal";
+import SectionHeading from "../../components/ui/SectionHeading";
+import Accent from "../../components/ui/Accent";
 
 const features = [
   {
@@ -13,18 +16,17 @@ const features = [
     description:
       "Running a business is demanding enough without chasing designers, updating your website, writing social posts, managing reviews or trying to understand SEO. We take care of the day-to-day marketing tasks so you can focus on serving your customers.",
     icon: BriefcaseBusiness,
-    featured: true,
   },
   {
     title: "We Focus on Practical Growth",
     description:
-      "Everything we do is designed to improve your visibility, build trust and generate more enquiries. No unnecessary jargon just work that helps customers choose your business.",
+      "Everything we do is designed to improve your visibility, build trust and generate more enquiries. No unnecessary jargon, just work that helps customers choose your business.",
     icon: TrendingUp,
   },
   {
     title: "Built for UK SMEs",
     description:
-      "Our services are designed for independent businesses, sole traders and growing local companies not large corporations with enterprise-sized budgets.",
+      "Our services are designed for independent businesses, sole traders and growing local companies, not large corporations with enterprise-sized budgets.",
     icon: Building2,
   },
   {
@@ -41,128 +43,67 @@ const features = [
   },
 ];
 
-function Perforation({ position }: { position: number }) {
-  return (
-    <div
-      className="absolute left-0 right-0 z-10"
-      style={{ top: `${position}%` }}
-    >
-      <div className="absolute -left-3 h-6 w-6 -translate-y-1/2 rounded-full bg-white" />
-      <div className="absolute -right-3 h-6 w-6 -translate-y-1/2 rounded-full bg-white" />
-    </div>
-  );
-}
-
 export default function WhyWellrankedGrid() {
-  const featured = features.find((item) => item.featured);
-  const others = features.filter((item) => !item.featured);
+  const [lead, ...rest] = features;
+  const LeadIcon = lead.icon;
 
   return (
-    <section id="why-grid" className="bg-white md:py-32 md:mb-0 py-16">
-      <div className="mx-auto max-w-7xl px-5 lg:px-0">
-        {/* Heading */}
-        <Reveal
-          className="mx-auto max-w-3xl text-center"
-          delay={0.15}
-        >
-          <span className="rounded-full border border-[#145EEE] text-sm tracking-[0.18em] bg-blue-50 px-4 py-2 font-semibold text-[#145EEE]">
-            Why Businesses Trust Us
-          </span>
+    <section id="why-grid" className="bg-white section-y">
+      <div className="container-x">
+        <SectionHeading
+          index="01"
+          eyebrow="Why businesses trust us"
+          title={
+            <>
+              A smarter way <Accent>to grow online.</Accent>
+            </>
+          }
+          intro={
+            <>
+              We don&apos;t just provide marketing services. We become an
+              extension of your business, making sure every part of your online
+              presence works together to <LeadHighlight />.
+            </>
+          }
+        />
 
-          <h2 className="mt-5 text-2xl font-bold text-[#102A56] lg:text-4xl md:text-3xl">
-            A Smarter Way To Grow Online
-          </h2>
-
-          <p className="mt-3 md:text-lg leading-8 text-gray-600">
-            We don't just provide marketing services we become an extension of
-            your business, making sure every part of your online presence works
-            together to generate more enquiries.
-          </p>
-        </Reveal>
-
-        {/* Featured Card */}
-        {featured && (
-          <div className="mt-10">
-            <Reveal
-              delay={0.15}
-              className="group relative overflow-hidden rounded-[26px] bg-[#145EEE]"
-            >
-              <featured.icon
-                aria-hidden
-                size={150}
-                className="pointer-events-none absolute -bottom-10 -right-10 rotate-12 text-white/10"
-              />
-
-              {/* Punched corner holes */}
-              <div className="absolute left-4 top-4 h-2.5 w-2.5 rounded-full bg-white" />
-              <div className="absolute right-4 top-4 h-2.5 w-2.5 rounded-full bg-white" />
-
-              {/* Icon + number section */}
-              <div className="relative flex items-center justify-between px-5 pt-7 md:px-10">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#145EEE] backdrop-blur-sm">
-                  <featured.icon size={24} />
-                </span>
-                <span className="text-xs font-bold tracking-widest text-blue-200">
-                  01
+        <div className="mt-16 grid gap-4 md:mt-20 lg:grid-cols-12">
+          {/* Lead reason */}
+          <Reveal card className="relative overflow-hidden rounded-[2rem] bg-ink p-8 text-white md:p-12 lg:col-span-5">
+            <div className="relative flex h-full flex-col">
+              <div className="flex items-center justify-between">
+                <span className="font-serif text-6xl italic text-sky">01</span>
+                <span className="flex size-12 items-center justify-center rounded-full bg-white text-ink">
+                  <LeadIcon size={20} aria-hidden="true" />
                 </span>
               </div>
+              <h3 className="mt-auto pt-16 text-display-sm font-semibold">{lead.title}</h3>
+              <p className="mt-5 leading-relaxed text-white/70 md:text-lg">{lead.description}</p>
+            </div>
+          </Reveal>
 
-              <Perforation position={26} />
-
-              {/* Title + description section */}
-              <div className="relative px-5 pt-6 pb-8 md:px-10 md:pb-10">
-                <h3 className="text-xl font-bold text-white md:text-2xl">
-                  {featured.title}
-                </h3>
-                <p className="mt-3 max-w-3xl leading-8 text-white">
-                  {featured.description}
-                </p>
-              </div>
-            </Reveal>
-          </div>
-        )}
-
-        {/* Remaining Cards */}
-        <div className="mt-7 grid gap-6 sm:grid-cols-2">
-          {others.map(({ title, description, icon: Icon }, i) => (
-            <Reveal
+          <div className="grid gap-4 lg:col-span-7">
+          {rest.map(({ title, description, icon: Icon }, index) => (
+            <Reveal card
               key={title}
-              className="group relative overflow-hidden rounded-[22px] bg-[#145EEE] transition-all duration-300 hover:-translate-y-1"
-              delay={i * 0.1}
+              delay={(index % 2) * 0.06}
+              className="group rounded-[2rem] border border-ink/8 bg-paper p-8 transition-colors duration-500 hover:bg-mist md:p-10"
             >
-              <Icon
-                aria-hidden
-                size={100}
-                className="pointer-events-none absolute -bottom-4 -right-4 rotate-12 text-white/10"
-              />
-
-              {/* Punched corner holes */}
-              <div className="absolute left-3 top-3 h-2 w-2 rounded-full bg-white" />
-              <div className="absolute right-3 top-3 h-2 w-2 rounded-full bg-white" />
-
-              {/* Icon + number section */}
-              <div className="relative flex items-start justify-between px-6 pt-7 md:px-8">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#145EEE]">
-                  <Icon size={22} />
+              <div className="flex items-start gap-6 md:gap-8">
+                <span className="font-serif text-4xl italic leading-none text-brand md:text-5xl">
+                  {String(index + 2).padStart(2, "0")}
                 </span>
-                <span className="text-xs font-bold tracking-widest text-blue-200">
-                  0{i + 2}
-                </span>
-              </div>
-
-              <Perforation position={32} />
-
-              {/* Title + description section */}
-              <div className="relative px-6 pb-8 pt-6 md:px-8">
-                <h3 className="text-lg font-bold text-white md:text-xl">
-                  {title}
-                </h3>
-                <p className="mt-2 leading-7 text-white md:leading-8">
-                  {description}
-                </p>
+                <div className="flex-1">
+                  <div className="flex items-start justify-between gap-4">
+                    <h3 className="text-2xl font-semibold text-ink">{title}</h3>
+                    <Icon size={20} aria-hidden="true" className="mt-1 shrink-0 text-ink/40 transition-colors group-hover:text-brand" />
+                  </div>
+                  <p className="mt-3 leading-relaxed text-muted">{description}</p>
+                </div>
               </div>
             </Reveal>
           ))}
+          </div>
         </div>
       </div>
     </section>

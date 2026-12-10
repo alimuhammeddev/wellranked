@@ -1,14 +1,7 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import {
-  ArrowRight,
-  Building2,
-  TrendingUp,
-  Users2,
-} from "lucide-react";
-import Link from "next/link";
-import Reveal from "../../components/Reveal";
+import { Building2, TrendingUp, Users2 } from "lucide-react";
+import PageHero from "../../components/ui/PageHero";
+import Accent from "../../components/ui/Accent";
+import { ButtonLink } from "../../components/ui/Button";
 
 const highlights = [
   {
@@ -28,69 +21,55 @@ const highlights = [
   },
 ];
 
-const AUTO_ADVANCE_MS = 4500;
-
 export default function WhyWellrankedHero() {
-  const [active, setActive] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActive((current) => (current + 1) % highlights.length);
-    }, AUTO_ADVANCE_MS);
-    return () => clearInterval(timer);
-  }, [active]);
-
   return (
-    <section className="relative overflow-hidden bg-white">
-      <div
-        className="absolute inset-0"
-        style={{
-          backgroundImage: `
-      linear-gradient(rgba(20,94,238,.08) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(20,94,238,.08) 1px, transparent 1px)
-    `,
-          backgroundSize: "60px 60px",
-          opacity: 1,
-        }}
-      />
-      <div className="relative max-w-7xl mx-auto py-24 md:mt-16 mt-10 lg:px-0 md:px-5 px-5">
-        <Reveal duration={0.5}>
-          <div className="flex justify-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#145EEE] bg-blue-50 px-4 py-2 text-sm tracking-[0.18em] font-semibold text-[#145EEE]">
-              Why WellRanked
+    <PageHero
+      crumb="Why WellRanked"
+      eyebrow="Why WellRanked"
+      watermark="Why us"
+      title={
+        <>
+          Because small businesses need <Accent>more than another agency.</Accent>
+        </>
+      }
+      intro={
+        <p>
+          Traditional agencies often sell individual services, while
+          freelancers usually solve one problem at a time. WellRanked gives you
+          one joined-up marketing team that keeps your business visible, trusted
+          and consistently active online.
+        </p>
+      }
+      actions={
+        <>
+          <ButtonLink href="/growth-audit" size="lg">
+            Book Your Free Growth Audit
+          </ButtonLink>
+          <ButtonLink href="#why-grid" variant="outline" size="lg">
+            Why Choose Us
+          </ButtonLink>
+        </>
+      }
+    >
+      <ul className="grid gap-3 md:grid-cols-3">
+        {highlights.map(({ title, description, icon: Icon }, index) => (
+          <li
+            key={title}
+            className="rise flex items-start gap-5 rounded-[1.5rem] border border-ink/8 bg-white p-6"
+            style={{ animationDelay: `${300 + index * 80}ms` }}
+          >
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-ink text-white">
+              <Icon size={18} aria-hidden="true" />
             </span>
-          </div>
-
-          <h1 className="mt-4 text-3xl font-extrabold text-center leading-tight text-[#102A56] lg:text-6xl md:text-5xl">
-            Because Small Businesses Need{" "}
-            <span className="text-[#145EEE]">More Than Another Agency.</span>
-          </h1>
-
-          <p className="mt-3 md:text-2xl text-center leading-8 text-gray-600">
-            Traditional agencies often sell individual services, while
-            freelancers usually solve one problem at a time. WellRanked gives
-            you one joined-up marketing team that keeps your business visible,
-            trusted and consistently active online.
-          </p>
-
-          <div className="mt-5 flex flex-col justify-center gap-4 sm:flex-row">
-            <Link
-              href="/growth-audit"
-              className="flex items-center justify-center gap-2 rounded-full bg-[#145EEE] px-8 py-4 font-semibold text-white"
-            >
-              Book Your Free Growth Audit
-              <ArrowRight size={18} />
-            </Link>
-
-            <Link
-              href="#why-grid"
-              className="rounded-full border border-[#145EEE] bg-white px-8 py-4 text-center font-semibold text-[#145EEE]"
-            >
-              Why Choose Us
-            </Link>
-          </div>
-        </Reveal>
-      </div>
-    </section>
+            <span>
+              <span className="block font-display text-lg font-semibold tracking-[-0.02em] text-ink">
+                {title}
+              </span>
+              <span className="mt-1 block leading-relaxed text-muted">{description}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </PageHero>
   );
-};
+}

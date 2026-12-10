@@ -1,71 +1,38 @@
-
-"use client";
-
-import {
-  useEffect,
-  useRef,
-  type ComponentPropsWithoutRef,
-} from "react";
+import type { ComponentPropsWithoutRef, CSSProperties } from "react";
 
 interface RevealProps extends ComponentPropsWithoutRef<"div"> {
+  /** Stagger, in seconds. Mapped onto the scroll-driven animation range. */
   delay?: number;
-  duration?: number;
-  y?: number;
+  as?: "div" | "li" | "article" | "section";
+  /** Card entrance: rises and settles into place once, triggered on view. */
+  card?: boolean;
 }
 
+/**
+ * Scroll-driven reveal (CSS `animation-timeline: view()`).
+ * Pure CSS progressive enhancement: content is always rendered and visible
+ * for crawlers and browsers without support or with reduced motion.
+ */
 export default function Reveal({
   children,
-  className,
+  className = "",
   delay = 0,
-  duration = 0.6,
-  y = 24,
+  style,
+  as = "div",
+  card = false,
   ...attributes
 }: RevealProps) {
-  const elementRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const element = elementRef.current;
-    if (!element || !("IntersectionObserver" in window)) {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) {
-          return;
-        }
-
-        observer.unobserve(element);
-
-        if (
-          window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-          typeof element.animate !== "function"
-        ) {
-          return;
-        }
-
-        element.animate(
-          [
-            { opacity: 0.88, transform: `translateY(${y}px)` },
-            { opacity: 1, transform: "translateY(0)" },
-          ],
-          {
-            duration: duration * 1000,
-            delay: delay * 1000,
-            easing: "ease-out",
-          },
-        );
-      },
-      { threshold: 0.15 },
-    );
-
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [delay, duration, y]);
+  // All supported tags accept the same attributes we pass through.
+  const Tag = as as "div";
+  const offset = Math.min(delay * 60, 30);
+  const mergedStyle =
+    offset && !card
+      ? ({ ...style, "--reveal-offset": `${offset}%` } as CSSProperties)
+      : style;
 
   return (
-    <div ref={elementRef} className={className} {...attributes}>
+    <Tag className={`${card ? "card-reveal" : "reveal"} ${className}`} style={mergedStyle} {...attributes}>
       {children}
-    </div>
+    </Tag>
   );
 }

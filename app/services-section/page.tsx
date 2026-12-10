@@ -1,8 +1,8 @@
-
-import WhyChooseUs from "./components/ChooseUs";
-import GrowthProcess from "./components/GrowthProcess";
 import ServiceHero from "./components/ServiceHero";
 import ServicesGrid from "./components/ServicesGrid";
+import GrowthProcess from "./components/GrowthProcess";
+import WhyChooseUs from "./components/ChooseUs";
+import FinalCTA from "../components/CTA";
 import JsonLd from "../components/JsonLd";
 import { createBreadcrumbSchema, createPageMetadata } from "../seo";
 
@@ -14,20 +14,13 @@ export const metadata = createPageMetadata(
 
 export default function ServicesSection() {
   return (
-    <section>
+    <>
       <JsonLd data={createBreadcrumbSchema("Services", "/services-section")} />
-      <div>
-        <ServiceHero />
-      </div>
-      <div>
-        <WhyChooseUs />
-      </div>
-      <div>
-        <GrowthProcess />
-      </div>
-      <div>
-        <ServicesGrid />
-      </div>
-    </section>
+      <ServiceHero />
+      <ServicesGrid />
+      <GrowthProcess />
+      <WhyChooseUs />
+      <FinalCTA />
+    </>
   );
 }

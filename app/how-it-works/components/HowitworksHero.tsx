@@ -1,62 +1,36 @@
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
-import Reveal from "../../components/Reveal";
+import PageHero from "../../components/ui/PageHero";
+import Accent from "../../components/ui/Accent";
+import { ButtonLink } from "../../components/ui/Button";
 
 export default function HowItWorksHero() {
   return (
-    <section className="relative overflow-hidden bg-white">
-      <div
-        className="absolute inset-0"
-        style={{
-          backgroundImage: `
-      linear-gradient(rgba(20,94,238,.08) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(20,94,238,.08) 1px, transparent 1px)
-    `,
-          backgroundSize: "60px 60px",
-          opacity: 1,
-        }}
-      />
-      <div className="relative max-w-7xl mx-auto py-24 md:mt-16 mt-10 lg:px-0 md:px-5 px-5">
-        <Reveal duration={0.5}>
-          <div className="flex justify-center">
-            <span className="inline-flex rounded-full border border-[#145EEE] bg-blue-50 px-4 py-2 text-sm tracking-[0.18em] font-semibold text-[#145EEE]">
-              How It Works
-            </span>
-          </div>
-
-          <h1 className="mt-5 text-3xl text-center font-extrabold leading-tight text-[#102A56] lg:text-6xl md:text-5xl">
-            A Simple Process{" "}
-            <span className="text-[#145EEE]">
-              Built for Busy Business Owners.
-            </span>
-          </h1>
-
-          <p className="mt-3 md:text-2xl text-center leading-8 text-gray-600">
-            We have designed our process to make marketing straight forward.
-            From your free Growth Audit to ongoing monthly support, every step
-            is focused on helping your business grow without adding more work to
-            your day.
-          </p>
-
-          {/* Buttons */}
-          <div className="mt-5 flex flex-col mx-auto justify-center gap-4 sm:flex-row">
-            <Link
-              href="/growth-audit"
-              className="flex items-center justify-center gap-2 rounded-full bg-[#145EEE] px-8 py-4 font-semibold text-white"
-            >
-              Book Free Growth Audit
-              <ArrowRight size={18} />
-            </Link>
-
-            <Link
-              href="#process"
-              className="rounded-full border border-[#145EEE] bg-white px-8 py-4 text-center font-semibold text-[#145EEE]"
-            >
-              See The Process
-            </Link>
-          </div>
-        </Reveal>
-      </div>
-    </section>
+    <PageHero
+      crumb="How It Works"
+      eyebrow="How it works"
+      watermark="Process"
+      title={
+        <>
+          A simple process <Accent>built for busy business owners.</Accent>
+        </>
+      }
+      intro={
+        <p>
+          We have designed our process to make marketing straightforward. From
+          your free Growth Audit to ongoing monthly support, every step is
+          focused on helping your business grow without adding more work to
+          your day.
+        </p>
+      }
+      actions={
+        <>
+          <ButtonLink href="/growth-audit" size="lg">
+            Book Free Growth Audit
+          </ButtonLink>
+          <ButtonLink href="#process" variant="outline" size="lg">
+            See The Process
+          </ButtonLink>
+        </>
+      }
+    />
   );
 }

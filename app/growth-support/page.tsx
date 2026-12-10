@@ -1,9 +1,11 @@
-
-import GrowthFAQ from "./components/GrowthFAQ";
 import GrowthSupportHero from "./components/GrowthHero";
-import GrowthPricing from "./components/GrowthPricing";
-import GrowthServices from "./components/GrowthServices";
 import ProblemsSection from "./components/ProblemSection";
+import GrowthServices from "./components/GrowthServices";
+import GrowthPricing from "./components/GrowthPricing";
+import { growthFaqs } from "./components/GrowthFAQ";
+import FAQSection from "../about/component/FAQ";
+import FinalCTA from "../components/CTA";
+import Accent from "../components/ui/Accent";
 import JsonLd from "../components/JsonLd";
 import { createBreadcrumbSchema, createPageMetadata } from "../seo";
 
@@ -13,27 +15,25 @@ export const metadata = createPageMetadata(
   "/growth-support",
 );
 
-export default function GrwothSupport() {
+export default function GrowthSupport() {
   return (
-    <section>
-      <JsonLd
-        data={createBreadcrumbSchema("Growth Support", "/growth-support")}
+    <>
+      <JsonLd data={createBreadcrumbSchema("Growth Support", "/growth-support")} />
+      <GrowthSupportHero />
+      <ProblemsSection />
+      <GrowthServices />
+      <GrowthPricing />
+      <FAQSection
+        index="04"
+        faqs={growthFaqs}
+        title={
+          <>
+            Everything you need to know <Accent>about Growth Support.</Accent>
+          </>
+        }
+        intro="Here are answers to the questions we receive most often about our Growth Support service."
       />
-      <div>
-        <GrowthSupportHero />
-      </div>
-      <div>
-        <ProblemsSection />
-      </div>
-      <div>
-        <GrowthServices />
-      </div>
-      <div>
-        <GrowthPricing />
-      </div>
-      <div>
-        <GrowthFAQ />
-      </div>
-    </section>
+      <FinalCTA />
+    </>
   );
-};
+}

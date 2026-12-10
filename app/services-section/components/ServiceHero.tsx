@@ -1,61 +1,57 @@
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
-import Reveal from "../../components/Reveal";
+import PageHero from "../../components/ui/PageHero";
+import Accent from "../../components/ui/Accent";
+import { ButtonLink } from "../../components/ui/Button";
+import { services } from "../../lib/services";
 
 export default function ServicesHero() {
   return (
-    <section className="relative overflow-hidden bg-white">
-      <div
-        className="absolute inset-0"
-        style={{
-          backgroundImage: `
-      linear-gradient(rgba(20,94,238,.08) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(20,94,238,.08) 1px, transparent 1px)
-    `,
-          backgroundSize: "60px 60px",
-          opacity: 1,
-        }}
-      />
-      <div className="relative max-w-7xl mx-auto py-24 md:mt-16 mt-10 lg:px-0 md:px-5 px-5">
-        <Reveal duration={0.5}>
-          <div className="flex justify-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#145EEE] text-[#145EEE] bg-blue-50 px-4 py-2 text-sm font-semibold tracking-[0.18em]">
-              Digital Growth Services
-            </span>
-          </div>
-
-          <h1 className="mt-3 text-3xl text-center font-extrabold leading-tight text-[#102A56] lg:text-6xl md:text-5xl">
-            Everything Your Business Needs{" "}
-            <span className="text-[#145EEE]">To Grow Online.</span>
-          </h1>
-
-          <p className="mt-2 text-center md:text-2xl leading-8 text-gray-600">
-            Whether you need a better website, stronger Google rankings, more
-            customer enquiries or ongoing marketing support, WellRanked provides
-            practical digital marketing services that help UK businesses grow
-            with confidence.
-          </p>
-
-          <div className="mt-5 flex flex-col mx-auto justify-center gap-4 sm:flex-row">
-            <div className="rounded-full bg-[#145EEE]">
-              <Link
-                href="/growth-audit"
-                className="flex items-center justify-center gap-2 rounded-full px-8 py-4 font-semibold text-white"
-              >
-                Book Your Free Growth Audit
-                <ArrowRight size={18} />
-              </Link>
-            </div>
-
-            <Link
-              href="#services"
-              className="rounded-full border border-[#145EEE] bg-white px-8 py-4 text-center font-semibold text-[#145EEE] transition"
+    <PageHero
+      crumb="Services"
+      eyebrow="Digital growth services"
+      watermark="Services"
+      title={
+        <>
+          Everything your business needs <Accent>to grow online.</Accent>
+        </>
+      }
+      intro={
+        <p>
+          Whether you need a better website, stronger Google rankings, more
+          customer enquiries or ongoing marketing support, WellRanked provides
+          practical digital marketing services that help UK businesses grow with
+          confidence.
+        </p>
+      }
+      actions={
+        <>
+          <ButtonLink href="/growth-audit" size="lg">
+            Book Your Free Growth Audit
+          </ButtonLink>
+          <ButtonLink href="#services" variant="outline" size="lg">
+            See What We Can Improve
+          </ButtonLink>
+        </>
+      }
+    >
+      <nav aria-label="Jump to a service">
+        <ul className="flex flex-wrap gap-2">
+          {services.map((service, index) => (
+            <li
+              key={service.id}
+              className="rise"
+              style={{ animationDelay: `${280 + index * 40}ms` }}
             >
-              See What We Can Improve
-            </Link>
-          </div>
-        </Reveal>
-      </div>
-    </section>
+              <a
+                href={`#${service.id}`}
+                className="flex items-center gap-2 rounded-full border border-ink/10 bg-white px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white"
+              >
+                <service.icon size={15} aria-hidden="true" />
+                {service.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </PageHero>
   );
 }

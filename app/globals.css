@@ -1,45 +1,601 @@
 @import "tailwindcss";
 
-body {
-    font-family: var(--font-fira-sans), sans-serif;
+/* ------------------------------------------------------------------ */
+/*  WellRanked design tokens                                           */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  --color-ink: #07122b;
+  --color-ink-2: #0d1c3f;
+  --color-navy: #102a56;
+  --color-brand: #145eee;
+  --color-brand-dark: #0d47c4;
+  --color-sky: #17a5fb;
+  --color-paper: #f6f4ef;
+  --color-paper-2: #ece8df;
+  --color-mist: #eaf1ff;
+  --color-muted: #566178;
+  --color-line: #dcd7cc;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-rise: rise 0.9s var(--ease-out-expo) both;
 }
 
-@keyframes drift {
-
-  0%{
-    transform: translate(0,0) scale(.7);
-    opacity:.15;
-  }
-
-  20%{
-    opacity:.8;
-  }
-
-  50%{
-    transform: translate(120px,-80px) scale(1);
-  }
-
-  80%{
-    opacity:.5;
-  }
-
-  100%{
-    transform: translate(-140px,-180px) scale(.7);
-    opacity:0;
-  }
-
+@theme inline {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-geist), ui-sans-serif,
+    sans-serif;
+  --font-serif: var(--font-instrument), Georgia, "Times New Roman", serif;
 }
 
-@keyframes spin-slow {
+/* ------------------------------------------------------------------ */
+/*  Base                                                               */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink;
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    @apply bg-brand text-white;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Layout utilities                                                   */
+/* ------------------------------------------------------------------ */
+
+@utility container-x {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1320px;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+
+  @media (width >= 80rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+@utility section-y {
+  padding-block: 5rem;
+
+  @media (width >= 48rem) {
+    padding-block: 7rem;
+  }
+
+  @media (width >= 80rem) {
+    padding-block: 8.5rem;
+  }
+}
+
+/* Fluid display sizes */
+@utility text-display-xl {
+  font-size: clamp(2.6rem, 1.4rem + 5.4vw, 6.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+@utility text-display-lg {
+  font-size: clamp(2.3rem, 1.4rem + 3.9vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+@utility text-display-md {
+  font-size: clamp(1.95rem, 1.3rem + 2.4vw, 3.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+@utility text-display-sm {
+  font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+/* Brand gradient used sparingly: matches the logo's "Ranked" wordmark */
+@utility text-gradient-brand {
+  background-image: linear-gradient(100deg, #145eee 10%, #17a5fb 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility rank-line {
+  background-image: linear-gradient(90deg, #145eee, #17a5fb);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Motion                                                             */
+/* ------------------------------------------------------------------ */
+
+@keyframes marquee {
   from {
-    transform: rotate(0deg);
+    transform: translateX(0);
   }
-
   to {
-    transform: rotate(360deg);
+    transform: translateX(-50%);
   }
 }
 
-.animate-spin-slow {
-  animation: spin-slow 10s linear infinite;
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/*
+ * Scroll-driven reveals: progressive enhancement with no JavaScript and no
+ * hidden-content risk. Browsers without support simply show the content.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry var(--reveal-offset, 0%)
+        entry calc(var(--reveal-offset, 0%) + 38%);
+    }
+
+    .scroll-progress-x {
+      transform-origin: left;
+      animation: grow-x linear both;
+      animation-timeline: view();
+      animation-range: cover 10% cover 55%;
+    }
+
+    .rail-fill {
+      transform-origin: top;
+      animation: grow-y linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 60%;
+    }
+  }
+
+  .rise {
+    animation: var(--animate-rise);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none !important;
+  }
+}
+
+/* Page transitions (React <ViewTransition>) */
+::view-transition-old(.wr-page) {
+  animation: 160ms ease-out both vt-out;
+}
+
+::view-transition-new(.wr-page) {
+  animation: 420ms cubic-bezier(0.16, 1, 0.3, 1) both vt-in;
+}
+
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Long-form article typography                                       */
+/* ------------------------------------------------------------------ */
+
+@utility prose-wr {
+  color: #2b3448;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+
+  @media (width >= 48rem) {
+    font-size: 1.125rem;
+  }
+
+  & > section + section {
+    margin-top: 3.5rem;
+  }
+
+  & h2 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    font-size: clamp(1.6rem, 1.25rem + 1vw, 2.1rem);
+    line-height: 1.15;
+    font-weight: 700;
+    margin-bottom: 1.1rem;
+    scroll-margin-top: 7rem;
+  }
+
+  & h3 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    font-size: 1.3rem;
+    line-height: 1.3;
+    font-weight: 700;
+    margin-top: 2rem;
+    margin-bottom: 0.6rem;
+  }
+
+  & p + p,
+  & p + ul,
+  & p + ol,
+  & ul + p,
+  & ol + p {
+    margin-top: 1.15rem;
+  }
+
+  & strong {
+    color: var(--color-ink);
+    font-weight: 650;
+  }
+
+  & a:not([data-plain]) {
+    color: var(--color-brand);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  & ul,
+  & ol {
+    padding-left: 1.4rem;
+  }
+
+  & ul {
+    list-style: disc;
+  }
+
+  & ol {
+    list-style: decimal;
+  }
+
+  & li {
+    padding-left: 0.35rem;
+  }
+
+  & li + li {
+    margin-top: 0.6rem;
+  }
+
+  & li::marker {
+    color: var(--color-brand);
+    font-weight: 600;
+  }
+
+  & table {
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+}
+
+/* Article reading progress bar */
+.reading-progress {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .reading-progress {
+      display: block;
+      transform-origin: left;
+      animation: grow-x linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+/* Article components (used inside .prose-wr) */
+.prose-wr .faq-list {
+  margin-top: 1.5rem;
+  border-top: 1px solid rgb(7 18 43 / 0.1);
+}
+
+.prose-wr .faq-list > div {
+  padding-block: 1.4rem;
+  border-bottom: 1px solid rgb(7 18 43 / 0.1);
+}
+
+.prose-wr .faq-list h3 {
+  margin-top: 0;
+  font-size: 1.15rem;
+}
+
+.prose-wr .faq-list p {
+  margin-top: 0.4rem;
+}
+
+.prose-wr .checklist-grid {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (width >= 48rem) {
+  .prose-wr .checklist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.prose-wr .checklist-grid > div {
+  border-radius: 1.25rem;
+  background: #fff;
+  padding: 1.5rem;
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.prose-wr .checklist-grid h3 {
+  margin-top: 0;
+  font-size: 1.1rem;
+  color: var(--color-brand);
+}
+
+.prose-wr .article-cta {
+  margin-top: 2rem;
+  border-radius: 1.75rem;
+  background: var(--color-ink);
+  color: rgb(255 255 255 / 0.75);
+  padding: 2rem;
+}
+
+@media (width >= 48rem) {
+  .prose-wr .article-cta {
+    padding: 2.5rem;
+  }
+}
+
+.prose-wr .article-cta h3 {
+  margin-top: 0;
+  color: #fff;
+  font-size: 1.6rem;
+}
+
+.prose-wr .article-cta a {
+  margin-top: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: var(--color-brand);
+  padding: 0.8rem 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  transition: background-color 0.3s;
+}
+
+.prose-wr .article-cta a::after {
+  content: "→";
+}
+
+.prose-wr .article-cta a:hover {
+  background: var(--color-brand-dark);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Signature motion: masked reveals, parallax, footer wordmark        */
+/* ------------------------------------------------------------------ */
+
+
+@keyframes parallax-y {
+  from {
+    transform: translateY(-5%) scale(1.1);
+  }
+  to {
+    transform: translateY(5%) scale(1.1);
+  }
+}
+
+
+@keyframes fill-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Headings wipe upwards out of a mask as they enter the viewport. */
+  @supports (animation-timeline: view()) {
+
+    .parallax-img {
+      animation: parallax-y linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+
+
+  }
+
+}
+
+
+/* Autoplay progress bar used by the services showcase. */
+.progress-fill {
+  transform-origin: left;
+  animation: fill-x var(--duration, 6s) linear both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-fill {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
+
+/* Word-by-word masked headline reveal (on load). */
+.split-word {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.08em;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+  vertical-align: top;
+}
+
+.split-word > span {
+  display: inline-block;
+}
+
+@keyframes word-up {
+  from {
+    transform: translateY(105%) rotate(4deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero: plays on load. */
+  .split-load .split-word > span {
+    animation: word-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--delay, 0ms) + var(--i) * 55ms);
+    transform-origin: 0 100%;
+  }
+}
+
+/* Headings everywhere else: play once when scrolled into view. Only hidden
+   when scripting is on, so no-JS visitors always see the text. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .split-reveal .split-word > span {
+    transform: translateY(105%) rotate(4deg);
+    transform-origin: 0 100%;
+  }
+
+  .split-reveal[data-in] .split-word > span {
+    transform: none;
+    transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(min(var(--i), 28) * 32ms);
+  }
+}
+
+
+/* Card entrance: each card rises and settles into place once, when it first
+   scrolls into view. The keyframes only run during the entrance (fill mode
+   "backwards"), so hover lifts on cards keep working afterwards. */
+@keyframes card-in {
+  from {
+    opacity: 0;
+    translate: 0 3rem;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .card-reveal:not([data-in]) {
+    opacity: 0;
+    translate: 0 3rem;
+    scale: 0.96;
+  }
+
+  .card-reveal[data-in] {
+    transform-origin: 50% 100%;
+    animation: card-in 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: var(--card-delay, 0ms);
+  }
 }

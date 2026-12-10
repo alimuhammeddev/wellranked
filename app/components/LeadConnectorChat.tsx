@@ -7,7 +7,7 @@ export default function LeadConnectorChat() {
     <Script
       id="leadconnector-chat-widget"
       src="https://widgets.leadconnectorhq.com/loader.js"
-      strategy="afterInteractive"
+      strategy="lazyOnload"
       data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
       data-widget-id="6af39d19b488c87e68e58921"
       onError={(error) =>

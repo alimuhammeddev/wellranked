@@ -1,274 +1,161 @@
+"use client";
+
+import { Fragment, useState } from "react";
 import { Check, Minus } from "lucide-react";
 import Reveal from "../../components/Reveal";
+import SectionHeading from "../../components/ui/SectionHeading";
+import { comparisonGroups, growthPackages, type GrowthPackage } from "../../lib/packages";
 
-const comparison = [
-  {
-    feature: "Business & CRM automation",
-    essential: true,
-    growth: true,
-    accelerator: true,
-  },
-  {
-    feature: "Custom Website",
-    essential: true,
-    growth: true,
-    accelerator: true,
-  },
-  {
-    feature: "Hosting & Maintenance",
-    essential: true,
-    growth: true,
-    accelerator: true,
-  },
-  {
-    feature: "AI Website Assistant",
-    essential: true,
-    growth: true,
-    accelerator: true,
-  },
-  {
-    feature: "Unlimited Website Updates",
-    essential: true,
-    growth: true,
-    accelerator: true,
-  },
-  {
-    feature: "Google Profile Setup",
-    essential: true,
-    growth: true,
-    accelerator: true,
-  },
-  {
-    feature: "Review Monitoring",
-    essential: true,
-    growth: true,
-    accelerator: true,
-  },
-  {
-    feature: "Local SEO",
-    essential: true,
-    growth: true,
-    accelerator: true,
-  },
-  {
-    feature: "Advanced SEO",
-    essential: false,
-    growth: true,
-    accelerator: true,
-  },
-  {
-    feature: "Video Edit (2 Reels a month)",
-    essential: false,
-    growth: true,
-    accelerator: false,
-  },
-  {
-    feature: "Video Edit (4 Reels a month)",
-    essential: false,
-    growth: false,
-    accelerator: true,
-  },
-  {
-    feature: "Creative Consultancy",
-    essential: false,
-    growth: true,
-    accelerator: true,
-  },
-  {
-    feature: "Business Consultancy",
-    essential: false,
-    growth: false,
-    accelerator: true,
-  },
-  {
-    feature: "Google Profile Management",
-    essential: false,
-    growth: true,
-    accelerator: true,
-  },
-  {
-    feature: "Review Growth Campaigns",
-    essential: false,
-    growth: true,
-    accelerator: true,
-  },
-  {
-    feature: "Unlimited Business Graphics",
-    essential: false,
-    growth: true,
-    accelerator: true,
-  },
-  {
-    feature: "2 Social Posts Per Week",
-    essential: false,
-    growth: true,
-    accelerator: false,
-  },
-  {
-    feature: "3 Social Posts Per Week",
-    essential: false,
-    growth: false,
-    accelerator: true,
-  },
-  {
-    feature: "Monthly Competitor Report",
-    essential: false,
-    growth: true,
-    accelerator: true,
-  },
-  {
-    feature: "Seasonal Campaigns",
-    essential: false,
-    growth: true,
-    accelerator: true,
-  },
-  {
-    feature: "Monthly Growth Call",
-    essential: false,
-    growth: true,
-    accelerator: true,
-  },
-  {
-    feature: "Marketing Concierge Support",
-    essential: false,
-    growth: true,
-    accelerator: true,
-  },
-  {
-    feature: "Email Marketing",
-    essential: false,
-    growth: false,
-    accelerator: true,
-  },
-  {
-    feature: "Meta & Google Ads Management",
-    essential: false,
-    growth: false,
-    accelerator: true,
-  },
-  {
-    feature: "Lead Response Support",
-    essential: false,
-    growth: false,
-    accelerator: true,
-  },
-  {
-    feature: "Customer Reactivation Campaigns",
-    essential: false,
-    growth: false,
-    accelerator: true,
-  },
-  {
-    feature: "Missed Call Text-Back Setup",
-    essential: false,
-    growth: false,
-    accelerator: true,
-  },
-  {
-    feature: "Landing Page Optimisation",
-    essential: false,
-    growth: false,
-    accelerator: true,
-  },
-];
+type PackageId = GrowthPackage["id"];
 
-const Cell = ({ value }: { value: boolean }) =>
-  value ? (
-    <Check className="mx-auto text-[#145EEE]" size={22} />
+function Cell({ value, label }: { value: boolean; label: string }) {
+  return value ? (
+    <span className="mx-auto flex size-7 items-center justify-center rounded-full bg-brand text-white">
+      <Check size={14} strokeWidth={3} aria-hidden="true" />
+      <span className="sr-only">Included in {label}</span>
+    </span>
   ) : (
-    <Minus className="mx-auto text-blue-300" size={22} />
+    <span className="mx-auto flex size-7 items-center justify-center text-ink/20">
+      <Minus size={16} aria-hidden="true" />
+      <span className="sr-only">Not included in {label}</span>
+    </span>
   );
+}
 
 export default function PricingComparison() {
+  const [selected, setSelected] = useState<PackageId>("growth");
+  const selectedPkg = growthPackages.find((pkg) => pkg.id === selected)!;
+
   return (
-    <section className="bg-white py-24 md:block hidden">
-      <div className="mx-auto max-w-7xl lg:px-0 px-5 ">
-        <Reveal className="mx-auto mb-10 max-w-3xl text-center">
-          <span className="rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-semibold tracking-[0.18em] text-[#145EEE]">
-            Compare Packages
-          </span>
+    <section id="compare" className="bg-paper section-y">
+      <div className="container-x">
+        <SectionHeading
+          index="02"
+          eyebrow="Compare packages"
+          title="See exactly what is included."
+          intro="Compare every package side-by-side and choose the level of support that best suits your business."
+        />
 
-          <h2 className="mt-3 text-2xl font-bold text-[#102A56] md:text-3xl lg:text-4xl">
-            See exactly what is included
-          </h2>
-
-          <p className="mt-2 md:text-lg leading-8 text-gray-600">
-            Compare every package side-by-side and choose the level of support
-            that best suits your business.
-          </p>
-        </Reveal>
-
-        <div className="overflow-x-auto rounded-3xl bg-white shadow-xl">
-          <table className="min-w-225 w-full border-collapse">
+        {/* Desktop table */}
+        <Reveal card className="mt-16 hidden overflow-hidden rounded-[2rem] bg-white md:block">
+          <table className="w-full border-collapse text-left">
+            <caption className="sr-only">Feature comparison of WellRanked packages</caption>
             <thead>
-              <tr className="border-b">
-                <th className="sticky left-0 bg-white px-6 py-6 text-left text-lg font-bold text-[#145EEE]">
+              <tr className="border-b border-ink/10">
+                <th scope="col" className="w-[40%] p-8 align-bottom text-sm font-medium text-muted">
                   Features
                 </th>
-
-                <th className="px-8 py-6 text-center">
-                  <h3 className="text-xl font-bold text-[#145EEE]">
-                    Essential
-                  </h3>
-
-                  <p className="mt-1 text-3xl font-bold text-[#145EEE]">£245</p>
-
-                  <span className="text-gray-500">/month</span>
-                </th>
-
-                <th className="bg-[#145EEE] px-8 py-6 text-center text-white">
-                  <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#145EEE]">
-                    MOST POPULAR
-                  </span>
-
-                  <h3 className="mt-4 text-xl font-bold text-white">
-                    Growth Partner
-                  </h3>
-
-                  <p className="mt-1 text-3xl font-bold">£545</p>
-
-                  <span className="text-white">/month</span>
-                </th>
-
-                <th className="px-8 py-6 text-center">
-                  <h3 className="text-xl font-bold text-[#145EEE]">
-                    Accelerator
-                  </h3>
-
-                  <p className="mt-1 text-3xl font-bold text-[#145EEE]">£845</p>
-
-                  <span className="text-gray-500">/month</span>
-                </th>
+                {growthPackages.map((pkg) => (
+                  <th
+                    scope="col"
+                    key={pkg.id}
+                    className={`p-8 text-center align-bottom ${pkg.featured ? "bg-ink text-white" : ""}`}
+                  >
+                    {pkg.featured && (
+                      <span className="mb-4 inline-block rounded-full bg-sky px-3 py-1 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-ink">
+                        Most popular
+                      </span>
+                    )}
+                    <span className="block font-display text-xl font-semibold tracking-[-0.02em]">
+                      {pkg.shortName}
+                    </span>
+                    <span className="mt-2 block font-display text-4xl font-semibold tracking-[-0.04em]">
+                      {pkg.price}
+                    </span>
+                    <span className={`text-sm ${pkg.featured ? "text-white/60" : "text-muted"}`}>
+                      per month
+                    </span>
+                  </th>
+                ))}
               </tr>
             </thead>
-
             <tbody>
-              {comparison.map((item, index) => (
-                <tr
-                  key={item.feature}
-                  className={`border-b ${
-                    index % 2 === 0 ? "bg-white" : "bg-gray-50"
-                  }`}
-                >
-                  <td className="sticky left-0 bg-inherit px-6 py-5 font-medium text-[#145EEE]">
-                    {item.feature}
-                  </td>
-
-                  <td className="py-5">
-                    <Cell value={item.essential} />
-                  </td>
-
-                  <td className="bg-blue-50 py-5">
-                    <Cell value={item.growth} />
-                  </td>
-
-                  <td className="py-5">
-                    <Cell value={item.accelerator} />
-                  </td>
-                </tr>
+              {comparisonGroups.map((group) => (
+                <Fragment key={group.title}>
+                  <tr>
+                    <th
+                      scope="colgroup"
+                      colSpan={4}
+                      className="bg-paper/60 px-8 pb-3 pt-8 text-xs font-semibold uppercase tracking-[0.18em] text-brand"
+                    >
+                      {group.title}
+                    </th>
+                  </tr>
+                  {group.rows.map((row) => (
+                    <tr key={row.feature} className="border-b border-ink/6 transition-colors hover:bg-paper/50">
+                      <th scope="row" className="px-8 py-4 font-normal text-ink">
+                        {row.feature}
+                      </th>
+                      <td className="py-4">
+                        <Cell value={row.essential} label="Essential" />
+                      </td>
+                      <td className="bg-mist/60 py-4">
+                        <Cell value={row.growth} label="Growth Partner" />
+                      </td>
+                      <td className="py-4">
+                        <Cell value={row.accelerator} label="Accelerator" />
+                      </td>
+                    </tr>
+                  ))}
+                </Fragment>
               ))}
             </tbody>
           </table>
+        </Reveal>
+
+        {/* Mobile: choose a package, see its checklist */}
+        <div className="mt-12 md:hidden">
+          <div role="tablist" aria-label="Choose a package" className="grid grid-cols-3 gap-1 rounded-full bg-white p-1">
+            {growthPackages.map((pkg) => (
+              <button
+                key={pkg.id}
+                role="tab"
+                type="button"
+                aria-selected={selected === pkg.id}
+                aria-controls="compare-panel"
+                onClick={() => setSelected(pkg.id)}
+                className={`rounded-full px-2 py-2.5 text-sm font-semibold transition-colors ${
+                  selected === pkg.id ? "bg-ink text-white" : "text-ink"
+                }`}
+              >
+                {pkg.shortName === "Growth Partner" ? "Growth" : pkg.shortName}
+              </button>
+            ))}
+          </div>
+
+          <div id="compare-panel" role="tabpanel" className="mt-4 rounded-[1.75rem] bg-white p-6">
+            <p className="flex items-baseline gap-2">
+              <span className="font-display text-4xl font-semibold tracking-[-0.04em] text-ink">
+                {selectedPkg.price}
+              </span>
+              <span className="text-muted">/ month</span>
+            </p>
+            {comparisonGroups.map((group) => (
+              <div key={group.title} className="mt-6">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">
+                  {group.title}
+                </p>
+                <ul className="mt-2">
+                  {group.rows.map((row) => {
+                    const included = row[selected];
+                    return (
+                      <li
+                        key={row.feature}
+                        className={`flex items-center justify-between gap-4 border-b border-ink/6 py-3 text-[0.95rem] ${included ? "text-ink" : "text-ink/35"}`}
+                      >
+                        {row.feature}
+                        {included ? (
+                          <Check size={16} strokeWidth={3} className="shrink-0 text-brand" aria-label="Included" />
+                        ) : (
+                          <Minus size={16} className="shrink-0" aria-label="Not included" />
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

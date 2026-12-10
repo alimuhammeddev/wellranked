@@ -1,18 +1,13 @@
-import Image from "next/image";
 import Link from "next/link";
-
-const tableClass =
-  "w-full min-w-[640px] border-collapse text-left text-sm text-gray-700";
-const cellClass = "border-b border-gray-200 px-4 py-3 align-top";
 
 function DataTable({ headers, rows }: { headers: string[]; rows: string[][] }) {
   return (
-    <div className="my-6 overflow-x-auto rounded-xl border border-gray-200">
-      <table className={tableClass}>
-        <thead className="bg-blue-50 text-[#102A56]">
-          <tr>
+    <div className="not-prose my-8 overflow-x-auto rounded-2xl border border-ink/10 bg-white">
+      <table className="w-full min-w-[620px] border-collapse text-left">
+        <thead>
+          <tr className="bg-ink text-white">
             {headers.map((header) => (
-              <th className={`${cellClass} font-bold`} key={header} scope="col">
+              <th className="px-5 py-4 text-sm font-semibold" key={header} scope="col">
                 {header}
               </th>
             ))}
@@ -20,9 +15,12 @@ function DataTable({ headers, rows }: { headers: string[]; rows: string[][] }) {
         </thead>
         <tbody>
           {rows.map((row, rowIndex) => (
-            <tr className="odd:bg-white even:bg-gray-50" key={rowIndex}>
+            <tr className="border-t border-ink/8 even:bg-paper/60" key={rowIndex}>
               {row.map((cell, cellIndex) => (
-                <td className={cellClass} key={cellIndex}>
+                <td
+                  className={`px-5 py-4 align-top ${cellIndex === 0 ? "font-medium text-ink" : ""}`}
+                  key={cellIndex}
+                >
                   {cell}
                 </td>
               ))}
@@ -34,14 +32,14 @@ function DataTable({ headers, rows }: { headers: string[]; rows: string[][] }) {
   );
 }
 
-function ArticleBody() {
+export default function WebsiteCostArticleBody() {
   return (
-    <div className="mt-10 space-y-10 border-t border-gray-100 pt-8 text-[15px] leading-8 text-gray-700 md:text-lg">
+    <>
       <section>
-        <h2 className="text-2xl font-bold text-[#102A56]">
+        <h2>
           Why website cost matters to UK small businesses
         </h2>
-        <p className="mt-4">
+        <p>
           A website is rarely the whole marketing plan, but it is where almost
           every channel ends up. People find a UK business through Google
           Search, Maps, referrals, social posts and increasingly AI-generated
@@ -49,10 +47,10 @@ function ArticleBody() {
           that is cheap to build but slow, hard to index or unclear about what
           you sell can waste the budget spent on every other channel.
         </p>
-        <p className="mt-4">
+        <p>
           Three market conditions make the cost question more important in 2026.
         </p>
-        <p className="mt-4">
+        <p>
           <strong>Search is changing, but the foundations have not.</strong>{" "}
           Google&apos;s guidance on AI features and your website says SEO best
           practices for ordinary Search also apply to AI Overviews and AI Mode;
@@ -64,7 +62,7 @@ function ArticleBody() {
           search also points business owners towards keeping local business and
           ecommerce details accurate.
         </p>
-        <p className="mt-4">
+        <p>
           <strong>Qualified traffic matters more than volume.</strong> A
           modestly priced site that ranks for the services you actually sell and
           turns visitors into enquiries is a better investment than an expensive
@@ -73,7 +71,7 @@ function ArticleBody() {
           content, speed, tracking and the ability to improve the site over
           time.
         </p>
-        <p className="mt-4">
+        <p>
           <strong>Running a website carries ongoing risk and cost.</strong> The
           UK Government&apos;s Cyber Security Breaches Survey 2025/2026,
           published on 30 April 2026, found that 43% of UK businesses identified
@@ -84,7 +82,7 @@ function ArticleBody() {
           that is never updated or monitored is a liability, which is why
           maintenance belongs in the budget from day one.
         </p>
-        <p className="mt-4">
+        <p>
           For small and medium-sized businesses, quotes are hard to compare. One
           supplier includes copywriting, tracking and a year of hosting; another
           prices only the design. The sections below explain realistic ranges,
@@ -93,15 +91,15 @@ function ArticleBody() {
       </section>
 
       <section>
-        <h2 className="text-2xl font-bold text-[#102A56]">
+        <h2>
           Small business website cost in the UK: the four main routes
         </h2>
-        <p className="mt-4">
+        <p>
           Most UK small businesses choose between four ways of getting a
           website. These ranges come from 2026 UK pricing guides and differ
           between sources, so read them as bands rather than fixed prices.
         </p>
-        <ol className="mt-4 list-decimal space-y-4 pl-6">
+        <ol>
           <li>
             <strong>DIY website builder.</strong> Platforms such as Wix and
             Squarespace are the cheapest way to get online. Flow Converts puts
@@ -141,10 +139,10 @@ function ArticleBody() {
       </section>
 
       <section>
-        <h2 className="text-2xl font-bold text-[#102A56]">
+        <h2>
           Small business website cost UK by type of site
         </h2>
-        <p className="mt-4">
+        <p>
           The type of site matters as much as who builds it. These are market
           estimates from the named sources, not a quote.
         </p>
@@ -179,10 +177,10 @@ function ArticleBody() {
       </section>
 
       <section>
-        <h2 className="text-2xl font-bold text-[#102A56]">
+        <h2>
           What a WordPress website costs in the UK
         </h2>
-        <p className="mt-4">
+        <p>
           WordPress.org software is free to download, but a WordPress website is
           not free. As Opace explains, the licence can cost £0 while planning,
           design, build and launch still run to thousands of pounds, because
@@ -190,7 +188,7 @@ function ArticleBody() {
           reliable national dataset defines an “average” WordPress site, so be
           wary of guides giving a single headline figure.
         </p>
-        <p className="mt-4">
+        <p>
           Startups.co.uk reports hosting for a WordPress.org site at £5–£60 a
           month, while ProfileTree cites shared hosting from £3–£10 a month for
           modest traffic. The difference is largely what you get: managed
@@ -198,7 +196,7 @@ function ArticleBody() {
           shared plans. Brainiac Media estimates that agency WordPress builds
           typically cost around 2.0–2.5 times the equivalent freelancer build.
         </p>
-        <p className="mt-4">
+        <p>
           The key distinction is WordPress.org (self-hosted, you own and control
           it) versus WordPress.com (hosted, with more limited customisation).
           For most UK small businesses wanting control over technical SEO,
@@ -209,10 +207,10 @@ function ArticleBody() {
       </section>
 
       <section>
-        <h2 className="text-2xl font-bold text-[#102A56]">
+        <h2>
           Website monthly costs: what you pay after launch
         </h2>
-        <p className="mt-4">
+        <p>
           The build is a one-off cost. Keeping the site live, secure and current
           is not. Published running-cost figures vary considerably, mainly
           because some guides include maintenance and ad hoc edits while others
@@ -262,14 +260,14 @@ function ArticleBody() {
       </section>
 
       <section>
-        <h2 className="text-2xl font-bold text-[#102A56]">
+        <h2>
           What drives small business website cost in the UK
         </h2>
-        <p className="mt-4">
+        <p>
           Five factors explain most of the difference between a £1,500 and a
           £15,000 quote.
         </p>
-        <ul className="mt-4 list-disc space-y-3 pl-6">
+        <ul>
           <li>
             <strong>Who builds it.</strong> Day rates are the foundation of most
             agency and freelancer quotes. Amplify&apos;s UK figures of £400–£700
@@ -302,10 +300,10 @@ function ArticleBody() {
       </section>
 
       <section>
-        <h2 className="text-2xl font-bold text-[#102A56]">
+        <h2>
           Costs that rarely appear on the quote
         </h2>
-        <ul className="mt-4 list-disc space-y-3 pl-6">
+        <ul>
           <li>
             <strong>VAT.</strong> Some guides state ranges excluding VAT. If
             your business is VAT-registered you can usually reclaim it, but
@@ -348,10 +346,10 @@ function ArticleBody() {
       </section>
 
       <section>
-        <h2 className="text-2xl font-bold text-[#102A56]">
+        <h2>
           Build quality and organic search: what a cheap site can cost you later
         </h2>
-        <p className="mt-4">
+        <p>
           Build quality shapes organic visibility. Google&apos;s Core Web Vitals
           define “good” performance as Largest Contentful Paint within 2.5
           seconds, Interaction to Next Paint within 200 milliseconds and
@@ -361,7 +359,7 @@ function ArticleBody() {
           score to rescue weak content. The stronger case for performance is
           commercial: slow, unstable pages lose visitors before they enquire.
         </p>
-        <p className="mt-4">
+        <p>
           Google&apos;s AI guidance says pages must be indexed and important
           content should be available as text. A site built mostly from images,
           sliders or JavaScript-rendered content can fail that test. These
@@ -372,14 +370,14 @@ function ArticleBody() {
       </section>
 
       <section>
-        <h2 className="text-2xl font-bold text-[#102A56]">
+        <h2>
           Important factors when budgeting for a small business website
         </h2>
-        <p className="mt-4">
+        <p>
           Use these factors to judge whether a quote is fair for what you
           actually need.
         </p>
-        <ul className="mt-4 list-disc space-y-3 pl-6">
+        <ul>
           <li>
             <strong>Performance and effectiveness.</strong> Ask what Core Web
             Vitals targets the supplier will build to, and how they will test
@@ -435,10 +433,10 @@ function ArticleBody() {
       </section>
 
       <section>
-        <h2 className="text-2xl font-bold text-[#102A56]">
+        <h2>
           Small business website cost UK: comparison of build routes
         </h2>
-        <p className="mt-4">
+        <p>
           This table summarises how the main routes compare. Price bands are
           market estimates drawn from the sources cited above and vary by
           provider, scope and location.
@@ -535,17 +533,17 @@ function ArticleBody() {
       </section>
 
       <section>
-        <h2 className="text-2xl font-bold text-[#102A56]">
+        <h2>
           Expert insights: how to judge a website quote like a technical SEO
         </h2>
-        <p className="mt-4">
+        <p>
           This section reflects general professional practice in technical SEO
           and digital marketing. It does not draw on specific client results.
         </p>
-        <h3 className="mt-6 text-xl font-bold text-[#102A56]">
+        <h3>
           What experts check first
         </h3>
-        <ul className="mt-3 list-disc space-y-3 pl-6">
+        <ul>
           <li>
             <strong>The brief behind the quote.</strong> Which services,
             locations and audiences must the site rank and convert for? A quote
@@ -574,10 +572,10 @@ function ArticleBody() {
             like today? That baseline decides what must be protected.
           </li>
         </ul>
-        <h3 className="mt-6 text-xl font-bold text-[#102A56]">
+        <h3>
           Common mistakes experts see
         </h3>
-        <ul className="mt-3 list-disc space-y-2 pl-6">
+        <ul>
           <li>
             Treating design polish as the main value and content as an
             afterthought.
@@ -592,10 +590,10 @@ function ArticleBody() {
             its own.
           </li>
         </ul>
-        <h3 className="mt-6 text-xl font-bold text-[#102A56]">
+        <h3>
           Hidden factors that matter
         </h3>
-        <ul className="mt-3 list-disc space-y-3 pl-6">
+        <ul>
           <li>
             <strong>Redirects and URL changes.</strong> A redesign that changes
             URLs without a redirect map can erase years of accumulated
@@ -620,10 +618,10 @@ function ArticleBody() {
             page templates, structured data or server-level settings.
           </li>
         </ul>
-        <h3 className="mt-6 text-xl font-bold text-[#102A56]">
+        <h3>
           Long-term success factors
         </h3>
-        <ul className="mt-3 list-disc space-y-2 pl-6">
+        <ul>
           <li>
             A maintenance routine for updates, backups and uptime monitoring.
           </li>
@@ -641,7 +639,7 @@ function ArticleBody() {
             every few years.
           </li>
         </ul>
-        <p className="mt-4">
+        <p>
           The reasoning is simple: a website is an operating asset, not a
           one-off purchase. Suppliers who ask about your customers, competitors
           and lead process before quoting are usually thinking about the outcome
@@ -650,17 +648,17 @@ function ArticleBody() {
       </section>
 
       <section>
-        <h2 className="text-2xl font-bold text-[#102A56]">
+        <h2>
           How Wellranked can help
         </h2>
-        <p className="mt-4">
+        <p>
           Wellranked Marketing helps UK businesses improve online visibility,
           attract relevant audiences, generate qualified leads and achieve
           sustainable digital growth through strategic internet marketing. For a
           business planning or reviewing a website, that matters at three
           points.
         </p>
-        <ul className="mt-4 list-disc space-y-3 pl-6">
+        <ul>
           <li>
             <strong>Before you commit to a build.</strong> A website designed
             without search in mind often has to be reworked later. An SEO audit
@@ -685,7 +683,7 @@ function ArticleBody() {
             or placements, which nobody can guarantee.
           </li>
         </ul>
-        <p className="mt-4">
+        <p>
           Wellranked also supports website optimisation and performance,
           conversion optimisation and reporting, so you can see which pages
           bring visitors, which turn visitors into enquiries and where budget
@@ -696,17 +694,17 @@ function ArticleBody() {
       </section>
 
       <section>
-        <h2 className="text-2xl font-bold text-[#102A56]">
+        <h2>
           UK market insights: freelancers, agencies, retainers and ROI
         </h2>
-        <p className="mt-4">
+        <p>
           All prices here are market estimates from published UK sources. None
           is a Wellranked price, and nothing here is a guarantee of results.
         </p>
-        <h3 className="mt-6 text-xl font-bold text-[#102A56]">
+        <h3>
           Freelancer, agency or in-house?
         </h3>
-        <ul className="mt-3 list-disc space-y-3 pl-6">
+        <ul>
           <li>
             <strong>Freelancer.</strong> Best when the brief is clear and the
             scope is contained. Day rates of £400–£700 (Amplify Websites) keep
@@ -727,20 +725,20 @@ function ArticleBody() {
             example a large ecommerce operation with constant changes.
           </li>
         </ul>
-        <p className="mt-4">
+        <p>
           London pricing is often higher: Red Eagle notes London and complex
           builds frequently exceed £10,000. Location matters less than scope,
           though. Many UK suppliers work remotely with clients across the
           country, so compare capability and process before geography.
         </p>
-        <h3 className="mt-6 text-xl font-bold text-[#102A56]">
+        <h3>
           One-off build versus monthly retainer
         </h3>
-        <p className="mt-3">
+        <p>
           A website build is typically a one-off project, while visibility work
           is continuous. Keep the two budgets separate.
         </p>
-        <ul className="mt-3 list-disc space-y-3 pl-6">
+        <ul>
           <li>
             <strong>One-off build.</strong> Pays for design, development,
             content set-up and launch.
@@ -759,10 +757,10 @@ function ArticleBody() {
             you will receive each month.
           </li>
         </ul>
-        <h3 className="mt-6 text-xl font-bold text-[#102A56]">
+        <h3>
           Budget allocation and expected deliverables
         </h3>
-        <p className="mt-3">
+        <p>
           There is no universal split, and any fixed percentage would be
           invented. A practical approach is to budget in three layers: the
           build, running costs and a recurring improvement or marketing line. At
@@ -771,14 +769,14 @@ function ArticleBody() {
           accessibility targets, number of revision rounds, launch support and
           what happens after launch.
         </p>
-        <h3 className="mt-6 text-xl font-bold text-[#102A56]">
+        <h3>
           Measuring return on investment
         </h3>
-        <p className="mt-3">
+        <p>
           Return depends on how the site is used, so decide in advance what you
           will measure.
         </p>
-        <ul className="mt-3 list-disc space-y-2 pl-6">
+        <ul>
           <li>
             Define a conversion: a form enquiry, phone call, booking or
             purchase.
@@ -795,7 +793,7 @@ function ArticleBody() {
             Compare cost per enquiry against the value of an average customer.
           </li>
         </ul>
-        <p className="mt-4">
+        <p>
           Flow Converts&apos; three-year example—around £6,800 for a small
           studio build including running costs and your own time—shows how to
           frame this: divide the total by the enquiries and customers the site
@@ -804,11 +802,11 @@ function ArticleBody() {
       </section>
 
       <section>
-        <h2 className="text-2xl font-bold text-[#102A56]">
+        <h2>
           Pro tips from Wellranked experts: eight ways to control your website
           budget
         </h2>
-        <ol className="mt-4 list-decimal space-y-3 pl-6">
+        <ol>
           <li>
             <strong>Write a one-page brief before asking for quotes.</strong>{" "}
             List your services, target locations, expected pages, who writes the
@@ -858,10 +856,10 @@ function ArticleBody() {
       </section>
 
       <section>
-        <h2 className="text-2xl font-bold text-[#102A56]">
+        <h2>
           Common website budgeting mistakes UK businesses should avoid
         </h2>
-        <ol className="mt-4 list-decimal space-y-4 pl-6">
+        <ol>
           <li>
             <strong>Choosing on price alone.</strong> Comparing a £1,000 quote
             with a £4,000 one as if they are the same product misses exclusions
@@ -915,15 +913,15 @@ function ArticleBody() {
       </section>
 
       <section>
-        <h2 className="text-2xl font-bold text-[#102A56]">
+        <h2>
           Frequently asked questions about small business website cost in the UK
         </h2>
-        <div className="mt-4 space-y-5">
+        <div className="faq-list">
           <div>
-            <h3 className="font-bold text-[#102A56]">
+            <h3>
               How much does a small business website cost in the UK?
             </h3>
-            <p className="mt-1">
+            <p>
               Most UK small businesses pay roughly £1,500–£6,000 for a
               professionally built website in 2026, according to published UK
               guides. Some freelancer builds start nearer £500–£1,000, and
@@ -933,10 +931,10 @@ function ArticleBody() {
             </p>
           </div>
           <div>
-            <h3 className="font-bold text-[#102A56]">
+            <h3>
               How much does a WordPress website cost in the UK?
             </h3>
-            <p className="mt-1">
+            <p>
               WordPress software is free, but a site needs hosting, a domain, a
               theme or custom design, plugins and skilled time. DIY WordPress
               can cost around £36–£432 a year according to Startups.co.uk, while
@@ -945,10 +943,10 @@ function ArticleBody() {
             </p>
           </div>
           <div>
-            <h3 className="font-bold text-[#102A56]">
+            <h3>
               What are the monthly costs of running a website?
             </h3>
-            <p className="mt-1">
+            <p>
               Typical running costs include hosting (about £5–£50 a month), a
               domain (£8–£30 a year), optional business email and maintenance
               (£30–£300 a month, depending on inclusions). Published totals
@@ -957,10 +955,10 @@ function ArticleBody() {
             </p>
           </div>
           <div>
-            <h3 className="font-bold text-[#102A56]">
+            <h3>
               How long does a small business website take to build?
             </h3>
-            <p className="mt-1">
+            <p>
               Melt Design suggests freelancer builds usually take two to six
               weeks. Timelines vary with scope, templates and integrations, but
               delays most often come from late content and slow approvals. Agree
@@ -969,10 +967,10 @@ function ArticleBody() {
             </p>
           </div>
           <div>
-            <h3 className="font-bold text-[#102A56]">
+            <h3>
               Which website option is best for a small business?
             </h3>
-            <p className="mt-1">
+            <p>
               It depends on how much the website contributes to revenue. DIY
               builders suit simple, low-risk sites, freelancers suit clear
               briefs on lean budgets, and studios or agencies suit sites that
@@ -981,10 +979,10 @@ function ArticleBody() {
             </p>
           </div>
           <div>
-            <h3 className="font-bold text-[#102A56]">
+            <h3>
               What should businesses avoid when budgeting for a website?
             </h3>
-            <p className="mt-1">
+            <p>
               Avoid choosing on price alone, building without a content plan,
               launching without redirects, loading tracking before consent and
               ignoring maintenance. Also avoid arrangements where a supplier
@@ -993,10 +991,10 @@ function ArticleBody() {
             </p>
           </div>
           <div>
-            <h3 className="font-bold text-[#102A56]">
+            <h3>
               How can I measure whether my website is worth the cost?
             </h3>
-            <p className="mt-1">
+            <p>
               Define a conversion such as an enquiry, call or sale, then track
               it in Google Analytics 4 alongside organic clicks and impressions
               in Google Search Console. Compare the total cost over three years
@@ -1005,10 +1003,10 @@ function ArticleBody() {
             </p>
           </div>
           <div>
-            <h3 className="font-bold text-[#102A56]">
+            <h3>
               Should I hire an agency or build the website myself?
             </h3>
-            <p className="mt-1">
+            <p>
               Build it yourself if the site is simple and you have time to learn
               the platform. Hire a freelancer or agency when the website must
               generate leads, rank in search, integrate with other systems or
@@ -1017,10 +1015,10 @@ function ArticleBody() {
             </p>
           </div>
           <div>
-            <h3 className="font-bold text-[#102A56]">
+            <h3>
               Does a website quote include SEO?
             </h3>
-            <p className="mt-1">
+            <p>
               Not necessarily. Many quotes cover design and build only. Check
               whether they include page structure, metadata, redirects,
               analytics, Search Console set-up and performance targets. Ongoing
@@ -1029,10 +1027,10 @@ function ArticleBody() {
             </p>
           </div>
           <div>
-            <h3 className="font-bold text-[#102A56]">
+            <h3>
               How can Wellranked help with my website?
             </h3>
-            <p className="mt-1">
+            <p>
               Wellranked Marketing helps UK businesses improve online visibility
               and generate qualified leads through strategic digital marketing.
               That can include reviewing a website quote or existing site for
@@ -1045,10 +1043,10 @@ function ArticleBody() {
       </section>
 
       <section>
-        <h2 className="text-2xl font-bold text-[#102A56]">
+        <h2>
           Conclusion: budgeting for a small business website in the UK
         </h2>
-        <p className="mt-4">
+        <p>
           Small business website cost UK figures in 2026 span a wide range, from
           a few hundred pounds a year for a DIY builder to £10,000 or more for
           custom or ecommerce projects. For most businesses that need a
@@ -1058,7 +1056,7 @@ function ArticleBody() {
           cheapest quote but the three-year cost of a site you own, that search
           engines can crawl, and that you can measure.
         </p>
-        <p className="mt-4">
+        <p>
           Your practical next step is to write a short brief, request
           like-for-like quotes and ask each supplier how the site will be
           structured for search, measured and maintained. If you want an
@@ -1066,73 +1064,36 @@ function ArticleBody() {
           can help you check technical SEO foundations, local search readiness
           and tracking before you commit.
         </p>
-        <div className="mt-6 rounded-2xl bg-blue-50 p-6">
-          <h3 className="text-xl font-bold text-[#102A56]">
-            Ready to improve your online visibility and grow your business?
-          </h3>
-          <p className="mt-2">
-            Discover how Wellranked can help your business attract more relevant
+<div className="article-cta">
+          <h3>Ready to improve your online visibility and grow your business?</h3>
+          <p>Discover how Wellranked can help your business attract more relevant
             traffic, generate qualified leads and improve its search
-            performance.
-          </p>
-          <Link
-            href="/growth-audit"
-            className="mt-5 inline-flex items-center rounded-xl bg-[#145EEE] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#102A56]"
-          >
+            performance.</p>
+          <Link href="/growth-audit" data-plain>
             Book your free Growth Audit
           </Link>
         </div>
       </section>
-    </div>
+    </>
   );
 }
 
-export default function BlogArticle() {
+export function WebsiteCostLede() {
   return (
-    <div className="relative mx-auto max-w-5xl px-5 py-12 md:px-8 md:py-16">
-      <Link
-        href="/blog"
-        className="mt-28 inline-flex items-center gap-2 text-sm font-semibold text-[#145EEE] transition-colors hover:text-[#102A56]"
-      >
-        <span aria-hidden="true">←</span>
-        Back to all articles
-      </Link>
-
-      <article className="mt-7 rounded-3xl border border-[#102A56]/10 bg-white p-6 md:p-10">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-gray-500">
-          <time dateTime="2026-11-10">Nov 10, 2026</time>
-          <span aria-hidden="true">·</span>
-          <span>By WellRanked</span>
-          <span aria-hidden="true">·</span>
-          <span>Small business websites</span>
-        </div>
-        <Image
-          src="/images/small-business-website-cost-uk-photo.jpg"
-          alt="Laptop displaying a website analytics dashboard"
-          width={1600}
-          height={1140}
-          preload
-          className="mt-7 h-auto w-full rounded-2xl object-cover"
-        />
-        <h1 className="mt-5 text-3xl font-bold leading-snug text-[#102A56] md:text-4xl">
-          Small Business Website Cost UK: How Much Should You Pay in 2026?
-        </h1>
-        <p className="mt-5 text-base leading-8 text-gray-700">
-          Small business website cost UK in 2026 typically runs from roughly
-          £100–£400 a year for a DIY builder to £1,500–£6,000 for a
-          professionally built site, rising beyond £10,000 for custom or
-          ecommerce projects. Published UK guides disagree, so treat these as
-          market estimates, and budget separately for hosting, maintenance and
-          updates.
-        </p>
-        <p className="mt-4 text-sm leading-7 text-gray-500">
-          Figures in this guide are market estimates compiled from UK pricing
-          guides published in 2026, not Wellranked prices. Guides differ on
-          whether VAT is included, so always confirm this on any quote.
-        </p>
-
-        <ArticleBody />
-      </article>
-    </div>
+    <>
+      <p>
+        Small business website cost UK in 2026 typically runs from roughly
+        £100–£400 a year for a DIY builder to £1,500–£6,000 for a
+        professionally built site, rising beyond £10,000 for custom or
+        ecommerce projects. Published UK guides disagree, so treat these as
+        market estimates, and budget separately for hosting, maintenance and
+        updates.
+      </p>
+      <p className="text-base! leading-relaxed text-muted md:text-base!">
+        Figures in this guide are market estimates compiled from UK pricing
+        guides published in 2026, not Wellranked prices. Guides differ on
+        whether VAT is included, so always confirm this on any quote.
+      </p>
+    </>
   );
 }

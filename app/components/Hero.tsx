@@ -1,80 +1,81 @@
-import {
-  ArrowRight,
-} from "lucide-react";
+import LeadHighlight from "./ui/LeadHighlight";
 import Link from "next/link";
-import Reveal from "./Reveal";
+import { ButtonLink } from "./ui/Button";
+import SplitText from "./ui/SplitText";
+import { services } from "../lib/services";
+
+const proofPoints = ["Clear monthly pricing", "One connected team", "Plain-English reports"];
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-white">
-      <div
-        className="absolute inset-0"
-        style={{
-          backgroundImage: `
-      linear-gradient(rgba(20,94,238,.08) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(20,94,238,.08) 1px, transparent 1px)
-    `,
-          backgroundSize: "60px 60px",
-          opacity: 1,
-        }}
-      />
-      <div className="relative max-w-7xl mx-auto py-24 md:mt-16 mt-10 lg:px-0 md:px-5 px-5">
-        <div className="max-w-6xl mx-auto text-center">
-          <Reveal duration={0.7}>
-            {/* Badge */}
-            <div className="inline-flex items-center mx-auto gap-2.5 rounded-full border border-[#145EEE]/30 bg-white px-4 py-2 mb-8">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#145EEE] opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#145EEE]" />
-              </span>
+    <section className="relative overflow-hidden bg-paper">
+      <div className="container-x flex min-h-[calc(100svh-4rem)] flex-col items-center justify-center pb-16 pt-32 text-center md:pb-20 md:pt-40">
+        <p className="rise inline-flex items-center gap-3 rounded-full border border-ink/10 bg-white py-1.5 pl-1.5 pr-4 text-sm text-ink">
+          <span className="rounded-full bg-ink px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-white">
+            UK
+          </span>
+          Helping UK small businesses grow online
+        </p>
 
-              <span className="text-sm font-medium text-[#145EEE]">
-                Helping UK Small Businesses Grow Online
-              </span>
-            </div>
+        <h1 className="split-load mt-8 max-w-[15ch] text-balance text-[clamp(2.75rem,1.2rem+5.2vw,6.75rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-ink md:max-w-[17ch]">
+          <SplitText
+            delay={120}
+            segments={[
+              "Your outsourced",
+              { text: "marketing department", accent: true },
+              "for less than the cost of one employee.",
+            ]}
+          />
+        </h1>
 
-            <h1 className="text-3xl md:text-5xl lg:text-7xl font-extrabold leading-[1.05] tracking-[-0.03em] text-[#102A56]">
-              Your Outsourced{" "}
-              <span className="relative inline-flex items-center justify-center px-6 py-2 mx-2 rounded-2xl overflow-hidden">
-                <span className="relative z-10 font-black text-[#145EEE]">
-                  Marketing Department
-                </span>
-              </span>
-              {""}for Less Than the Cost of <span>One Employee.</span>
-            </h1>
+        <p className="rise mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-muted [animation-delay:650ms] md:mt-10 md:text-xl">
+          WellRanked helps UK small businesses{" "}
+          <LeadHighlight />
+          , get found, trusted and chosen by
+          managing your website, Google visibility, reviews, content, graphics,
+          social posts and lead generation, all under one simple monthly
+          package.
+        </p>
 
-            <p className="mt-5 md:text-2xl text-gray-600 leading-8">
-              WellRanked helps UK small businesses get found, trusted and chosen
-              by managing your website, Google visibility, reviews, content,
-              graphics, social posts and lead generation all under one simple
-              monthly package.
-            </p>
-
-            {/* Buttons */}
-
-            <div className="mt-8 flex flex-col mx-auto justify-center gap-4 sm:flex-row">
-              <div className="rounded-full bg-[#145EEE]">
-                <Link
-                  href="/growth-audit"
-                  className="flex items-center justify-center gap-2 px-8 py-4 font-semibold text-white rounded-full"
-                >
-                  Book Your Free Growth Audit
-                  <ArrowRight size={18} />
-                </Link>
-              </div>
-
-              <div>
-                <Link
-                  href="/package-section"
-                  className="flex items-center justify-center rounded-full border bg-white px-8 py-4 text-center font-semibold transition border-[#145EEE] text-[#145EEE]"
-                >
-                  View Packages
-                </Link>
-              </div>
-            </div>
-          </Reveal>
+        <div className="rise mt-10 flex w-full flex-col justify-center gap-3 [animation-delay:750ms] sm:w-auto sm:flex-row">
+          <ButtonLink href="/growth-audit" size="lg">
+            Book Your Free Growth Audit
+          </ButtonLink>
+          <ButtonLink href="/services-section" variant="outline" size="lg">
+            Explore Our Services
+          </ButtonLink>
         </div>
+
+        <ul className="rise mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted [animation-delay:850ms]">
+          {proofPoints.map((point) => (
+            <li key={point} className="flex items-center gap-2">
+              <span aria-hidden="true" className="h-px w-4 rank-line" />
+              {point}
+            </li>
+          ))}
+        </ul>
       </div>
+
+      {/* Everything that's included, as an index along the bottom edge */}
+      <nav aria-label="Services included" className="rise border-t border-ink/10 [animation-delay:950ms]">
+        <ul className="container-x flex flex-wrap justify-center gap-x-1 gap-y-1 py-4 lg:justify-between">
+          {services.map((service, index) => (
+            <li key={service.id}>
+              <Link
+                href={`/services-section#${service.id}`}
+                className="group/svc flex items-baseline gap-1.5 px-2 py-1.5 text-sm text-ink transition-colors duration-300 hover:text-brand"
+              >
+                <span className="text-[0.7rem] tabular-nums text-muted transition-colors duration-300 group-hover/svc:text-brand">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="bg-[linear-gradient(currentColor,currentColor)] bg-size-[0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500 ease-out-expo group-hover/svc:bg-size-[100%_1px]">
+                  {service.label}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </section>
   );
 }

@@ -1,3 +1,4 @@
+import { posts } from "../blog/posts";
 
 const BASE_URL = "https://wellranked.co.uk";
 
@@ -65,6 +66,21 @@ function escapeXml(value: string): string {
 }
 
 export async function GET() {
+  const articleItems = posts
+    .map((post) => {
+      const url = `${BASE_URL}/blog/${post.slug}`;
+      return `
+    <item>
+      <title>${escapeXml(post.title)}</title>
+      <link>${url}</link>
+      <guid isPermaLink="true">${url}</guid>
+      <pubDate>${new Date(post.date).toUTCString()}</pubDate>
+      <category>${escapeXml(post.category)}</category>
+      <description>${escapeXml(post.excerpt)}</description>
+    </item>`;
+    })
+    .join("");
+
   const items = pages
     .map((page) => {
       const url = `${BASE_URL}${page.path}`;
@@ -86,7 +102,7 @@ export async function GET() {
     <link>${BASE_URL}</link>
     <description>The Outsourced Marketing Department for UK Small Businesses</description>
     <language>en-gb</language>
-    ${items}
+    ${articleItems}${items}
   </channel>
 </rss>`;
 

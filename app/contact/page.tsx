@@ -1,4 +1,3 @@
-
 import ContactHero from "./component/ContactHero";
 import JsonLd from "../components/JsonLd";
 import {
@@ -15,7 +14,7 @@ export const metadata = createPageMetadata(
 
 export default function ContactUs() {
   return (
-    <section>
+    <>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -23,9 +22,7 @@ export default function ContactUs() {
         }}
       />
       <JsonLd data={createBreadcrumbSchema("Contact", "/contact")} />
-      <div>
-        <ContactHero />
-      </div>
-    </section>
+      <ContactHero />
+    </>
   );
 }

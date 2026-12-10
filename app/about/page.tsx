@@ -1,7 +1,7 @@
-
 import AboutHero from "./component/AboutHero";
 import AboutValues from "./component/AboutValues";
-import FAQSection from "./component/FAQ";
+import FAQSection, { aboutFaqs } from "./component/FAQ";
+import FinalCTA from "../components/CTA";
 import JsonLd from "../components/JsonLd";
 import { createBreadcrumbSchema, createPageMetadata } from "../seo";
 
@@ -11,19 +11,25 @@ export const metadata = createPageMetadata(
   "/about",
 );
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: aboutFaqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.answer },
+  })),
+};
+
 export default function About() {
   return (
-    <section>
+    <>
       <JsonLd data={createBreadcrumbSchema("About", "/about")} />
-      <div>
-        <AboutHero />
-      </div>
-      <div>
-        <AboutValues />
-      </div>
-      <div>
-        <FAQSection />
-      </div>
-    </section>
+      <JsonLd data={faqSchema} />
+      <AboutHero />
+      <AboutValues />
+      <FAQSection />
+      <FinalCTA />
+    </>
   );
 }

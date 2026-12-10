@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
@@ -11,7 +10,10 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  experimental: {
+    // Enables React <ViewTransition> for smooth page-to-page transitions.
+    viewTransition: true,
+  },
 };
-
 
 export default nextConfig;

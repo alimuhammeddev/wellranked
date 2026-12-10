@@ -158,8 +158,15 @@ export function createPageMetadata(
   title: string,
   description: string,
   pathname: string,
+  options: {
+    image?: { url: string; alt: string; width?: number; height?: number };
+    article?: { publishedTime: string; modifiedTime?: string; section?: string };
+  } = {},
 ): Metadata {
-  const socialImage = `${SITE_URL}/icon.png`;
+  const socialImage = options.image
+    ? new URL(options.image.url, `${SITE_URL}/`).toString()
+    : `${SITE_URL}/icon.png`;
+  const socialImageAlt = options.image?.alt ?? SITE_NAME;
 
   return {
     title,
@@ -179,6 +186,9 @@ export function createPageMetadata(
     ],
     alternates: {
       canonical: pathname,
+      types: {
+        "application/rss+xml": [{ url: "/feed", title: "WellRanked" }],
+      },
     },
     robots: {
       index: true,
@@ -196,8 +206,24 @@ export function createPageMetadata(
       url: pathname,
       siteName: SITE_NAME,
       locale: "en_GB",
-      type: "website",
-      images: [{ url: socialImage, alt: SITE_NAME }],
+      images: [
+        {
+          url: socialImage,
+          alt: socialImageAlt,
+          width: options.image?.width,
+          height: options.image?.height,
+        },
+      ],
+      ...(options.article
+        ? {
+            type: "article" as const,
+            publishedTime: options.article.publishedTime,
+            modifiedTime:
+              options.article.modifiedTime ?? options.article.publishedTime,
+            section: options.article.section,
+            authors: [`${SITE_URL}/about`],
+          }
+        : { type: "website" as const }),
     },
     twitter: {
       card: "summary_large_image",

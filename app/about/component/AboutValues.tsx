@@ -1,13 +1,14 @@
+import RevealText from "../../components/ui/RevealText";
 import {
   Building2,
   HeartHandshake,
   Layers3,
   MessageCircleMore,
   TrendingUp,
-  ArrowRight,
 } from "lucide-react";
-import Link from "next/link";
 import Reveal from "../../components/Reveal";
+import Eyebrow from "../../components/ui/Eyebrow";
+import Accent from "../../components/ui/Accent";
 
 const beliefs = [
   {
@@ -44,85 +45,65 @@ const beliefs = [
 
 export default function AboutValues() {
   return (
-    <section id="our-values" className="bg-white md:py-24 py-16">
-      <div className="mx-auto max-w-7xl px-5 lg:px-0">
-        {/* Heading */}
-        <Reveal
-          className="mx-auto max-w-3xl text-center"
-          delay={0.15}
-        >
-          <span className="rounded-full border border-[#145EEE] text-sm tracking-[0.18em] bg-blue-50 px-4 py-2 font-semibold text-[#145EEE]">
-            What We Believe
-          </span>
+    <>
+      <section id="our-values" className="bg-white section-y">
+        <div className="container-x grid gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-32">
+              <Reveal>
+                <Eyebrow index="01">What we believe</Eyebrow>
+                <h2 className="split-reveal mt-6 text-display-md font-semibold text-ink">
+                  <RevealText>The principles behind <Accent>everything we do.</Accent></RevealText>
+                </h2>
+                <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
+                  WellRanked exists to make digital marketing simpler, more
+                  affordable and more effective for small businesses. These
+                  principles shape every recommendation we make and every
+                  service we deliver.
+                </p>
+              </Reveal>
+            </div>
+          </div>
 
-          <h2 className="mt-5 text-2xl font-bold text-[#102A56] md:text-3xl lg:text-4xl">
-            The Principles Behind Everything We Do
-          </h2>
+          <ol className="border-t border-ink/10 lg:col-span-7">
+            {beliefs.map(({ title, description, icon: Icon }, index) => (
+              <Reveal
+                as="li"
+                key={title}
+                delay={index * 0.03}
+                className="group grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 border-b border-ink/10 py-10 md:grid-cols-[5rem_1fr_auto] md:gap-x-8"
+              >
+                <span className="font-serif text-5xl italic leading-none text-brand md:text-6xl">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3 className="text-2xl font-semibold leading-tight text-ink">
+                    {title}
+                  </h3>
+                  <p className="mt-3 max-w-xl leading-relaxed text-muted md:text-lg">
+                    {description}
+                  </p>
+                </div>
+                <span className="hidden size-12 items-center justify-center rounded-full border border-ink/10 text-ink transition-all duration-500 ease-out-expo group-hover:border-brand group-hover:bg-brand group-hover:text-white md:flex">
+                  <Icon size={20} aria-hidden="true" />
+                </span>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-          <p className="mt-3 leading-8 text-gray-600 md:text-lg">
-            WellRanked exists to make digital marketing simpler, more affordable
-            and more effective for small businesses. These principles shape
-            every recommendation we make and every service we deliver.
+      <section className="bg-paper section-y">
+        <Reveal className="container-x max-w-5xl text-center">
+          <Eyebrow className="justify-center">Our goal is simple</Eyebrow>
+          <p className="split-reveal mt-8 font-display text-[clamp(1.8rem,1.1rem+2.6vw,3.4rem)] font-medium leading-[1.1] tracking-[-0.035em] text-ink">
+<RevealText>We want every small business to have access to professional
+            marketing support without the cost, confusion or complexity of
+            traditional agencies.{" "}
+            <Accent>When your business succeeds, we&apos;ve done our job.</Accent></RevealText>
           </p>
         </Reveal>
-
-        {/* Beliefs */}
-        <div className="mt-12 border-b border-blue-200">
-          {beliefs.map(( { title, description, icon: Icon }, i) => (
-            <Reveal
-              key={title}
-              className="group grid gap-4 border-t border-blue-200 py-8 transition-all duration-300 sm:grid-cols-[3.5rem_2.75rem_1fr] sm:items-start sm:gap-8"
-              delay={i * 0.1}
-            >
-              <span className="font-serif text-2xl font-medium text-[#145EEE] lg:text-4xl md:text-3xl">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-
-              <div className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-blue-50 text-[#145EEE]">
-                <Icon size={20} />
-              </div>
-
-              <div>
-                <h3 className="text-lg font-bold text-[#145EEE] md:text-xl">
-                  {title}
-                </h3>
-
-                <p className="mt-2 max-w-2xl leading-7 text-gray-600">
-                  {description}
-                </p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-
-        {/* Bottom CTA */}
-        <Reveal
-          className="relative mt-16 overflow-hidden rounded-4xl border border-blue-100 bg-blue-50 p-6 text-center md:p-14"
-          delay={0.15}
-        >
-
-          <div className="relative">
-            <h2 className="text-xl font-bold text-[#145EEE] sm:text-2xl">
-              Our Goal Is Simple
-            </h2>
-
-            <p className="mx-auto mt-3 max-w-3xl text-base leading-8 text-gray-600 sm:text-lg">
-              We want every small business to have access to professional
-              marketing support without the cost, confusion or complexity of
-              traditional agencies. When your business succeeds, we&apos;ve done
-              our job.
-            </p>
-
-            <Link
-              href="/growth-audit"
-              className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#145EEE] px-7 py-3.5 font-semibold text-white"
-            >
-              Book Your Free Growth Audit
-              <ArrowRight size={18} />
-            </Link>
-          </div>
-        </Reveal>
-      </div>
-    </section>
+      </section>
+    </>
   );
-};
+}

@@ -1,11 +1,20 @@
 import JsonLd from "../../components/JsonLd";
-import SeoSmallBusinessArticle from "../component/SeoSmallBusinessArticle";
-import { createBreadcrumbSchema, createPageMetadata, SITE_URL } from "../../seo";
+import ArticleLayout from "../component/ArticleLayout";
+import SeoSmallBusinessArticleBody, { SeoLede } from "../component/SeoSmallBusinessArticle";
+import { getPost } from "../posts";
+import { createArticleSchema } from "../articleSchema";
+import { createBreadcrumbSchema, createPageMetadata } from "../../seo";
+
+const post = getPost("seo-for-small-business-uk");
 
 export const metadata = createPageMetadata(
   "SEO for Small Business UK: Complete 2026 Guide | WellRanked",
   "Plain-English SEO for small business in the UK: the four parts of SEO, a realistic 12-month timeline, a 2026 checklist and a free SEO health check.",
   "/blog/seo-for-small-business-uk",
+  {
+    image: { url: post.image.src, alt: post.image.alt, width: post.image.width, height: post.image.height },
+    article: { publishedTime: post.date, section: post.category },
+  },
 );
 
 const faqs = [
@@ -51,63 +60,33 @@ const faqs = [
   },
 ];
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
+    },
+  })),
+};
+
 export default function SeoSmallBusinessArticlePage() {
-  const articleSchema = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: "SEO for Small Businesses in the UK: The Complete 2026 Guide",
-    datePublished: "2026-11-30",
-    dateModified: "2026-11-30",
-    author: {
-      "@type": "Person",
-      name: "WellRanked",
-      url: `${SITE_URL}/about`,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "WellRanked",
-      url: SITE_URL,
-      logo: `${SITE_URL}/icon.png`,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "235 Tonge Moor Road",
-        addressLocality: "Bolton",
-        addressRegion: "Greater Manchester",
-        postalCode: "BL2 2HR",
-        addressCountry: "GB",
-      },
-      sameAs: [
-        "https://www.linkedin.com/company/wellranked-marketing-agency/",
-        "https://www.instagram.com/wellrankedmarketing/",
-      ],
-    },
-    mainEntityOfPage: `${SITE_URL}/blog/seo-for-small-business-uk`,
-  };
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
-    })),
-  };
-
   return (
-    <main className="min-h-screen bg-white">
+    <>
       <JsonLd
         data={createBreadcrumbSchema(
           "SEO for Small Businesses in the UK",
           "/blog/seo-for-small-business-uk",
         )}
       />
-      <JsonLd data={articleSchema} />
+      <JsonLd data={createArticleSchema(post)} />
       <JsonLd data={faqSchema} />
-      <SeoSmallBusinessArticle />
-    </main>
+      <ArticleLayout post={post} lede={<SeoLede />}>
+        <SeoSmallBusinessArticleBody />
+      </ArticleLayout>
+    </>
   );
 }

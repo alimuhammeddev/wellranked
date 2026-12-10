@@ -1,7 +1,8 @@
-
-import WhyWellrankedGrid from "./components/WhyWellrankedGrid";
 import WhyWellrankedHero from "./components/WhyWellrankedHero";
-import CTA from "../components/CTA";
+import WhyWellrankedGrid from "./components/WhyWellrankedGrid";
+import WhyUs from "../components/home/WhyUs";
+import FinalCTA from "../components/CTA";
+import Accent from "../components/ui/Accent";
 import JsonLd from "../components/JsonLd";
 import { createBreadcrumbSchema, createPageMetadata } from "../seo";
 
@@ -11,21 +12,23 @@ export const metadata = createPageMetadata(
   "/why-wellranked",
 );
 
-export default function WhywellRanked() {
+export default function WhyWellRanked() {
   return (
-    <section>
-      <JsonLd
-        data={createBreadcrumbSchema("Why Wellranked", "/why-wellranked")}
+    <>
+      <JsonLd data={createBreadcrumbSchema("Why Wellranked", "/why-wellranked")} />
+      <WhyWellrankedHero />
+      <WhyWellrankedGrid />
+      <WhyUs
+        index="02"
+        showLink={false}
+        title={
+          <>
+            Five specialists. <Accent tone="sky">One connected team.</Accent>
+          </>
+        }
+        intro="Instead of hiring a developer, SEO specialist, designer, social manager and ads expert separately, WellRanked runs it all as one connected team, every piece working off the same plan."
       />
-      <div>
-        <WhyWellrankedHero />
-      </div>
-      <div>
-        <WhyWellrankedGrid />
-      </div>
-      <div>
-        <CTA />
-      </div>
-    </section>
+      <FinalCTA />
+    </>
   );
 }

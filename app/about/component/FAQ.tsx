@@ -1,12 +1,11 @@
-"use client";
-
-import { useState } from "react";
-import { ChevronDown, MessageCircleQuestion, ArrowRight } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
-import Link from "next/link";
+import RevealText from "../../components/ui/RevealText";
 import Reveal from "../../components/Reveal";
+import Eyebrow from "../../components/ui/Eyebrow";
+import Accent from "../../components/ui/Accent";
+import FAQList, { type FAQ } from "../../components/ui/FAQList";
+import { ButtonLink } from "../../components/ui/Button";
 
-const faqs = [
+export const aboutFaqs: FAQ[] = [
   {
     question: "Do I need to already have a website?",
     answer:
@@ -49,125 +48,50 @@ const faqs = [
   },
 ];
 
-export default function FAQSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>();
+type FAQSectionProps = {
+  faqs?: FAQ[];
+  eyebrow?: string;
+  title?: React.ReactNode;
+  intro?: string;
+  index?: string;
+};
 
+export default function FAQSection({
+  faqs = aboutFaqs,
+  eyebrow = "Frequently asked questions",
+  title = (
+    <>
+      Everything you need <Accent>before you get started.</Accent>
+    </>
+  ),
+  intro = "We have answered the questions we are asked most often by business owners. If you cannot find what you are looking for, our team is always happy to help.",
+  index = "02",
+}: FAQSectionProps) {
   return (
-    <section className="relative overflow-hidden py-14 md:py-24 bg-white">
-      <div className="relative mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 lg:px-0">
-        {/* LEFT */}
-        <Reveal
-          className="h-fit lg:sticky lg:top-24"
-          delay={0.15}
-        >
-          <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-semibold tracking-[0.18em] text-[#145EEE]">
-            <MessageCircleQuestion size={16} />
-            Frequently Asked Questions
-          </span>
+    <section className="bg-white section-y">
+      <div className="container-x grid gap-14 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <Reveal className="lg:sticky lg:top-32">
+            <Eyebrow index={index}>{eyebrow}</Eyebrow>
+            <h2 className="split-reveal mt-6 text-display-md font-semibold text-ink"><RevealText>{title}</RevealText></h2>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">{intro}</p>
 
-          <h2 className="mt-3 text-2xl font-bold leading-tight text-[#102A56] lg:text-4xl md:text-3xl">
-            Everything You Need{" "}
-            <span className="text-[#145EEE]">Before You Get Started</span>
-          </h2>
-
-          <p className="mt-2 md:text-lg leading-8 text-slate-600">
-            We have answered the questions we are asked most often by business
-            owners. If you cannot find what you are looking for, our team is
-            always happy to help.
-          </p>
-
-          {/* CTA */}
-
-          <div className="relative mt-5 overflow-hidden rounded-3xl bg-[#145EEE] md:p-8 p-5 text-white">
-            <div className="relative">
-              <h3 className="md:text-2xl text-xl font-bold">
-                Still Have Questions?
-              </h3>
-
-              <p className="mt-2 leading-8 text-white">
+            <div className="card-reveal mt-10 rounded-[1.75rem] bg-paper p-7">
+              <h3 className="text-xl font-semibold text-ink">Still have questions?</h3>
+              <p className="mt-2 leading-relaxed text-muted">
                 We will be happy to discuss your business, recommend the right
                 package and answer any questions before you get started.
               </p>
-
-              <Link
-                href="/contact"
-                className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-[#145EEE]"
-              >
+              <ButtonLink href="/contact" variant="dark" className="mt-6">
                 Contact Our Team
-                <ArrowRight size={18} />
-              </Link>
+              </ButtonLink>
             </div>
-          </div>
-        </Reveal>
-
-        {/* RIGHT — Q&A conversation thread */}
-        <div className="space-y-4">
-          {faqs.map((faq, index) => {
-            const isOpen = openIndex === index;
-
-            return (
-              <Reveal
-                key={faq.question}
-                delay={(index % 4) * 0.06}
-                className={`overflow-hidden rounded-3xl border bg-white transition-shadow ${
-                  isOpen
-                    ? "border-[#145EEE]/30 shadow-[0_12px_30px_-12px_rgba(20,94,238,0.25)]"
-                    : "border-blue-100 hover:border-blue-200"
-                }`}
-              >
-                {/* Question — incoming enquiry */}
-                <button
-                  onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="flex w-full items-start gap-3 p-5 text-left"
-                >
-                  <span
-                    className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white transition-colors ${
-                      isOpen ? "bg-[#145EEE]" : "bg-[#102A56]"
-                    }`}
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-
-                  <span className="flex-1 rounded-2xl rounded-tl-sm bg-[#F8FAFF] px-4 py-3 md:text-lg font-semibold tracking-tight text-[#145EEE]">
-                    {faq.question}
-                  </span>
-
-                  <ChevronDown
-                    size={18}
-                    className={`mt-2 shrink-0 text-[#145EEE] transition-transform duration-300 ${
-                      isOpen ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
-
-                {/* Answer — the reply */}
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeOut" }}
-                      className="overflow-hidden"
-                    >
-                      <div className="ml-8.75 h-3 w-px border-l border-dashed border-blue-200" />
-
-                      <div className="flex items-start gap-3 px-5 pb-5">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-[11px] font-bold text-[#145EEE]">
-                          A
-                        </span>
-
-                        <p className="flex-1 rounded-2xl rounded-tl-sm border border-blue-100 bg-blue-50/60 px-4 py-3 text-[15px] leading-8 text-slate-600">
-                          {faq.answer}
-                        </p>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </Reveal>
-            );
-          })}
+          </Reveal>
         </div>
+
+        <Reveal delay={0.05} className="lg:col-span-7">
+          <FAQList faqs={faqs} />
+        </Reveal>
       </div>
     </section>
   );

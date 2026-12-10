@@ -1,22 +1,9 @@
-import {
-  MessageCircleMore,
-  Inbox,
-  ClipboardList,
-  Clock3,
-  LucideIcon,
-} from "lucide-react";
-
+import { ClipboardList, Clock3, Inbox, MessageCircleMore, type LucideIcon } from "lucide-react";
 import Reveal from "../../components/Reveal";
+import SectionHeading from "../../components/ui/SectionHeading";
+import Accent from "../../components/ui/Accent";
 
-const SECTION_BG = "#0A1830";
-
-interface Problem {
-  icon: LucideIcon;
-  title: string;
-  description: string;
-}
-
-const problems: Problem[] = [
+const problems: { icon: LucideIcon; title: string; description: string }[] = [
   {
     icon: MessageCircleMore,
     title: "Slow Responses",
@@ -43,100 +30,45 @@ const problems: Problem[] = [
   },
 ];
 
-function Perforation({ position }: { position: number }) {
-  return (
-    <div
-      className="absolute left-0 right-0 z-10"
-      style={{ top: `${position}%` }}
-    >
-      <div
-        className="absolute -left-3 h-6 w-6 -translate-y-1/2 rounded-full bg-white"
-      />
-      <div
-        className="absolute -right-3 h-6 w-6 -translate-y-1/2 rounded-full bg-white"
-      />
-      <div className="mx-4 border-t-2 border-dashed border-white" />
-    </div>
-  );
-}
-
-function TicketCard({ problem, index }: { problem: Problem; index: number }) {
-  const Icon = problem.icon;
-  const rotate =
-    index % 2 === 0 ? "md:rotate-[-1.5deg]" : "md:rotate-[1.5deg]";
-
-  return (
-    <Reveal
-      className={`group relative w-full ${rotate} transition-transform duration-500 hover:rotate-0 hover:-translate-y-2`}
-      delay={index * 0.1}
-    >
-      <div className="relative overflow-visible rounded-[22px] bg-[#145EEE]">
-        {/* Punched corner holes */}
-        <div className="absolute left-3 top-3 h-2 w-2 rounded-full bg-white" />
-        <div className="absolute right-3 top-3 h-2 w-2 rounded-full bg-white" />
-
-        {/* Top section */}
-        <div className="px-6 pb-8 pt-7">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white">
-              <Icon size={17} className="text-[#145EEE]" />
-            </div>
-            <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-white">
-              Issue {String(index + 1).padStart(2, "0")}
-            </span>
-          </div>
-          <p className="mt-4 text-[17px] font-semibold leading-snug text-white">
-            {problem.title}
-          </p>
-        </div>
-
-        <Perforation position={44} />
-
-        {/* Bottom section */}
-        <div className="px-6 pb-7 pt-8">
-          <p className="text-[14px] leading-relaxed text-white">
-            {problem.description}
-          </p>
-        </div>
-      </div>
-    </Reveal>
-  );
-}
-
 export default function ProblemsSection() {
   return (
-    <section
-      className="relative overflow-hidden px-5 py-16 md:px-8 md:py-28"
-    >
-      <div className="relative mx-auto max-w-6xl">
-        <Reveal
-          className="mx-auto max-w-3xl text-center"
-        >
-          <span className="inline-flex rounded-full border border-[#145EEE] bg-blue-50 px-4 py-2 text-sm font-semibold text-[#145EEE] tracking-[0.18em]">
-            Common Challenges
-          </span>
+    <section className="relative overflow-hidden bg-ink text-white section-y">
+      <div className="container-x relative">
+        <SectionHeading
+          tone="light"
+          index="01"
+          eyebrow="Common challenges"
+          title={
+            <>
+              Your business is growing.{" "}
+              <Accent tone="sky">Your inbox is becoming the bottleneck.</Accent>
+            </>
+          }
+          intro="More enquiries should mean more sales, not more stress. Without a clear system, opportunities disappear before you even have a chance to respond."
+        />
 
-          <h2 className="mt-5 text-2xl font-extrabold leading-tight text-[#1B2233] lg:text-4xl md:text-3xl">
-            Your business is growing.
-            <br />
-            <span className="text-[#145EEE]">
-              Your inbox is becoming the bottleneck.
-            </span>
-          </h2>
-
-          <p className="mt-6 text-lg leading-8 text-[#4B5468]">
-            More enquiries should mean more sales—not more stress. Without a
-            clear system, opportunities disappear before you even have a
-            chance to respond.
-          </p>
-        </Reveal>
-
-        <div className="md:mt-20 mt-10 grid gap-6 md:grid-cols-2">
-          {problems.map((problem, index) => (
-            <TicketCard key={problem.title} problem={problem} index={index} />
+        <ul className="mt-16 grid gap-px overflow-hidden rounded-[1.75rem] bg-white/10 md:mt-20 md:grid-cols-2">
+          {problems.map(({ icon: Icon, title, description }, index) => (
+            <Reveal card
+              as="li"
+              key={title}
+              delay={index * 0.05}
+              className="group bg-ink p-8 transition-colors duration-500 hover:bg-ink-2 md:p-10"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-white/45">
+                  Issue {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="flex size-11 items-center justify-center rounded-full bg-white/8 text-sky transition-colors duration-500 group-hover:bg-brand group-hover:text-white">
+                  <Icon size={18} aria-hidden="true" />
+                </span>
+              </div>
+              <h3 className="mt-12 text-2xl font-semibold md:text-3xl">{title}</h3>
+              <p className="mt-3 max-w-md leading-relaxed text-white/60">{description}</p>
+            </Reveal>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
-};
+}

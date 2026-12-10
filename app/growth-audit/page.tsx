@@ -1,6 +1,7 @@
 import JsonLd from "../components/JsonLd";
 import { createBreadcrumbSchema, createPageMetadata } from "../seo";
 import GrowthAuditHero from "./component/GrowthAudit";
+import Process from "../components/home/Process";
 
 export const metadata = createPageMetadata(
   "Free Growth Audit | Wellranked",
@@ -10,11 +11,10 @@ export const metadata = createPageMetadata(
 
 export default function GrowthAudit() {
   return (
-    <section>
+    <>
       <JsonLd data={createBreadcrumbSchema("Growth Audit", "/growth-audit")} />
-      <div>
-        <GrowthAuditHero />
-      </div>
-    </section>
+      <GrowthAuditHero />
+      <Process index="02" />
+    </>
   );
 }

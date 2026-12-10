@@ -1,21 +1,41 @@
-
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Fira_Sans } from "next/font/google";
+import { ViewTransition } from "react";
+import { Bricolage_Grotesque, Geist, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import LayoutWrapper from "./components/LayoutWrapper";
 import LeadConnectorChat from "./components/LeadConnectorChat";
+import CursorLabel from "./components/ui/CursorLabel";
+import RevealObserver from "./components/ui/RevealObserver";
 import JsonLd from "./components/JsonLd";
 import { createPageMetadata, organizationSchema, SITE_URL } from "./seo";
 
-const firaSans = Fira_Sans({
-  weight: "400",
-  variable: "--font-fira-sans",
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
+  display: "swap",
 });
+
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument",
+  weight: "400",
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  display: "swap",
+});
+
+export const viewport: Viewport = {
+  themeColor: "#f6f4ef",
+};
 
 export const metadata: Metadata = {
   ...createPageMetadata(
@@ -47,7 +67,7 @@ export default function RootLayout({
   return (
     <html
       lang="en-GB"
-      className={`${firaSans.variable} h-full antialiased`}
+      className={`${geist.variable} ${bricolage.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full">
         <JsonLd data={organizationSchema} />
@@ -68,7 +88,7 @@ export default function RootLayout({
         </Script>
 
         {/* Microsoft Clarity */}
-        <Script id="microsoft-clarity" strategy="afterInteractive">
+        <Script id="microsoft-clarity" strategy="lazyOnload">
           {`
             (function(c,l,a,r,i,t,y){
               c[a]=c[a]||function(){
@@ -86,10 +106,16 @@ export default function RootLayout({
         <LayoutWrapper>
           <div className="flex min-h-screen flex-col">
             <Navbar />
-            <main className="flex-1">{children}</main>
+            <main id="main" className="flex-1">
+              <ViewTransition default="wr-page">{children}</ViewTransition>
+            </main>
             <Footer />
           </div>
         </LayoutWrapper>
+
+        <CursorLabel />
+
+        <RevealObserver />
 
         <LeadConnectorChat />
       </body>
