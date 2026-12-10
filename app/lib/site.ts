@@ -79,7 +79,6 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
     title: "Resources",
     links: [
       { label: "Insights", href: "/blog" },
-      { label: "RSS feed", href: "/feed" },
       { label: "Privacy & cookies", href: "/privacy-policy" },
     ],
   },
