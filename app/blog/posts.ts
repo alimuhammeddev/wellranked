@@ -12,6 +12,21 @@ export type BlogPost = {
 /** Newest first. Add new articles here to list them on /blog, the homepage and the RSS feed. */
 export const posts: BlogPost[] = [
   {
+    slug: "google-ads-vs-facebook-ads-small-business",
+    title: "Google Ads vs Facebook Ads for Small Businesses: Where Should Your Budget Go?",
+    excerpt:
+      "Google Ads or Facebook Ads? A UK guide to how each platform works, what clicks and leads cost in 2026, and which one suits your small business, with clear verdicts by business type.",
+    category: "Paid advertising",
+    date: "2026-12-09",
+    readingMinutes: 11,
+    image: {
+      src: "/images/social.PNG",
+      alt: "Ad creatives and social media designs on a desktop monitor and laptop",
+      width: 1536,
+      height: 1024,
+    },
+  },
+  {
     slug: "seo-for-small-business-uk",
     title: "SEO for Small Businesses in the UK: The Complete 2026 Guide",
     excerpt:
