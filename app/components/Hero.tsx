@@ -17,7 +17,7 @@ export default function Hero() {
           Helping UK small businesses grow online
         </p>
 
-        <h1 className="split-load mt-8 max-w-[15ch] text-balance text-[clamp(2.75rem,1.2rem+5.2vw,6.75rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-ink md:max-w-[17ch]">
+        <h1 className="split-load mt-8 max-w-[15ch] text-balance text-[clamp(2.75rem,1.2rem+5.2vw,6.75rem)] font-semibold leading-[0.95] tracking-tighter text-ink md:max-w-[17ch]">
           <SplitText
             delay={120}
             segments={[
@@ -68,7 +68,7 @@ export default function Hero() {
                 <span className="text-[0.7rem] tabular-nums text-muted transition-colors duration-300 group-hover/svc:text-brand">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="bg-[linear-gradient(currentColor,currentColor)] bg-size-[0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500 ease-out-expo group-hover/svc:bg-size-[100%_1px]">
+                <span className="bg-[linear-gradient(currentColor,currentColor)] bg-size-[0%_1px] bg-bottom-left bg-no-repeat transition-[background-size] duration-500 ease-out-expo group-hover/svc:bg-size-[100%_1px]">
                   {service.label}
                 </span>
               </Link>

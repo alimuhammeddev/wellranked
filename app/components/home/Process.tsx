@@ -41,7 +41,7 @@ export default function Process({ index = "05" }: { index?: string }) {
               <li key={title} className={stackItemClass} style={stackItemStyle(i)}>
                 <StackCard
                   index={i}
-                  className={`group relative flex flex-col overflow-hidden rounded-[1.75rem] border p-7 transition-[border-color,translate] duration-500 ease-out-expo max-lg:min-h-[19rem] sm:p-9 lg:min-h-[21rem] lg:hover:-translate-y-1.5 ${
+                  className={`group relative flex flex-col overflow-hidden rounded-[1.75rem] border p-7 transition-[border-color,translate] duration-500 ease-out-expo max-lg:min-h-76 sm:p-9 lg:min-h-84 lg:hover:-translate-y-1.5 ${
                     first
                       ? "border-brand bg-brand text-white"
                       : "border-ink/10 bg-paper text-ink lg:hover:border-brand"
@@ -51,7 +51,7 @@ export default function Process({ index = "05" }: { index?: string }) {
                   <span
                     aria-hidden="true"
                     className={`pointer-events-none absolute -right-2 -top-6 select-none font-display text-[8.5rem] font-semibold leading-none tracking-[-0.06em] tabular-nums transition-colors duration-500 ${
-                      first ? "text-white/12" : "text-ink/[0.05] group-hover:text-brand/15"
+                      first ? "text-white/12" : "text-ink/5 group-hover:text-brand/15"
                     }`}
                   >
                     {pad(i + 1)}

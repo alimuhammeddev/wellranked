@@ -29,7 +29,7 @@ export default function ArticleLayout({ post, lede, children }: ArticleLayoutPro
       {/* Reading progress */}
       <div
         aria-hidden="true"
-        className="reading-progress fixed inset-x-0 top-0 z-[60] h-0.5 rank-line"
+        className="reading-progress fixed inset-x-0 top-0 z-60 h-0.5 rank-line"
       />
 
       <article>
@@ -72,7 +72,7 @@ export default function ArticleLayout({ post, lede, children }: ArticleLayoutPro
           </div>
 
           <div className="container-x">
-            <div className="rise relative aspect-[16/9] overflow-hidden rounded-[2rem] bg-paper-2 [animation-delay:220ms] md:aspect-[21/9]">
+            <div className="rise relative aspect-video overflow-hidden rounded-4xl bg-paper-2 [animation-delay:220ms] md:aspect-21/9">
               <Image
                 src={post.image.src}
                 alt={post.image.alt}

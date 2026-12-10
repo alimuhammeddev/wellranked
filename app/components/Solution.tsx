@@ -131,7 +131,7 @@ export default function SolutionSection() {
                 {showcase.map((service, i) => (
                   <span
                     key={service.id}
-                    className={`relative -top-[5px] size-[11px] rounded-full border transition-colors duration-500 ${
+                    className={`relative -top-1.25 size-2.75 rounded-full border transition-colors duration-500 ${
                       i <= active ? "border-brand bg-brand" : "border-ink/20 bg-paper"
                     }`}
                   />
@@ -158,7 +158,7 @@ export default function SolutionSection() {
             return (
               <li
                 key={service.id}
-                className={`group relative w-full shrink-0 lg:w-[26rem] lg:snap-start xl:w-[29rem] ${stackItemClass}`}
+                className={`group relative w-full shrink-0 lg:w-104 lg:snap-start xl:w-116 ${stackItemClass}`}
                 style={stackItemStyle(index)}
               >
                 <StackCard index={index}>
@@ -167,7 +167,7 @@ export default function SolutionSection() {
                     isActive ? "border-brand" : "border-transparent"
                   }`}
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-[1.25rem] bg-paper-2 lg:motion-safe:aspect-auto lg:motion-safe:h-[clamp(6.5rem,20svh,14rem)]">
+                  <div className="relative aspect-16/10 overflow-hidden rounded-[1.25rem] bg-paper-2 lg:motion-safe:aspect-auto lg:motion-safe:h-[clamp(6.5rem,20svh,14rem)]">
                     {service.image && (
                       <Image
                         src={service.image.src}
@@ -206,19 +206,19 @@ export default function SolutionSection() {
                       href={service.href}
                       className="group/cta mt-auto inline-flex items-center gap-3 self-start pt-5 text-sm font-semibold text-ink lg:motion-safe:pt-4"
                     >
-                      <span className="bg-[linear-gradient(currentColor,currentColor)] bg-size-[0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-500 ease-out-expo group-hover/cta:bg-size-[100%_1px]">
+                      <span className="bg-[linear-gradient(currentColor,currentColor)] bg-size-[0%_1px] bg-bottom-left bg-no-repeat pb-0.5 transition-[background-size] duration-500 ease-out-expo group-hover/cta:bg-size-[100%_1px]">
                         {service.cta}
                       </span>
                       <span className="relative flex size-8 items-center justify-center overflow-hidden rounded-full bg-brand text-white">
                         <ArrowUpRight
                           size={15}
                           aria-hidden="true"
-                          className="transition-transform duration-500 ease-out-expo group-hover/cta:translate-x-[150%] group-hover/cta:-translate-y-[150%]"
+                          className="transition-transform duration-500 ease-out-expo group-hover/cta:translate-x-[150%] group-hover/cta:translate-y-[-150%]"
                         />
                         <ArrowUpRight
                           size={15}
                           aria-hidden="true"
-                          className="absolute -translate-x-[150%] translate-y-[150%] transition-transform duration-500 ease-out-expo group-hover/cta:translate-x-0 group-hover/cta:translate-y-0"
+                          className="absolute translate-x-[-150%] translate-y-[150%] transition-transform duration-500 ease-out-expo group-hover/cta:translate-x-0 group-hover/cta:translate-y-0"
                         />
                       </span>
                     </Link>
