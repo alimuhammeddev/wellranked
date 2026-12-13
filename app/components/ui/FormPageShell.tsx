@@ -1,6 +1,7 @@
 import RevealText from "./RevealText";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { preconnect } from "react-dom";
 import Eyebrow from "./Eyebrow";
 
 type FormPageShellProps = {
@@ -30,6 +31,9 @@ export default function FormPageShell({
   formTitle,
   formNote,
 }: FormPageShellProps) {
+  preconnect("https://api.leadconnectorhq.com");
+  preconnect("https://link.msgsndr.com");
+
   return (
     <section className="relative overflow-hidden bg-paper pb-20 pt-32 md:pb-28 md:pt-40">
       <div className="container-x relative">
@@ -64,7 +68,7 @@ export default function FormPageShell({
           </div>
 
           <div className="rise [animation-delay:200ms] lg:col-span-7">
-            <div className="overflow-hidden rounded-[2rem] border border-ink/8 bg-white">
+            <div className="overflow-hidden rounded-4xl border border-ink/8 bg-white">
               <div className="flex items-center justify-between gap-4 border-b border-ink/8 px-6 py-5 md:px-8">
                 <h2 className="text-lg font-semibold text-ink md:text-xl">{formTitle}</h2>
                 <span className="flex items-center gap-2 text-xs font-medium text-muted">

@@ -88,12 +88,12 @@ export function ButtonLink({
           <ArrowUpRight
             size={17}
             strokeWidth={2.25}
-            className="transition-transform duration-500 ease-out-expo group-hover/btn:translate-x-[150%] group-hover/btn:-translate-y-[150%]"
+            className="transition-transform duration-500 ease-out-expo group-hover/btn:translate-x-[150%] group-hover/btn:translate-y-[-150%]"
           />
           <ArrowUpRight
             size={17}
             strokeWidth={2.25}
-            className="absolute -translate-x-[150%] translate-y-[150%] transition-transform duration-500 ease-out-expo group-hover/btn:translate-x-0 group-hover/btn:translate-y-0"
+            className="absolute translate-x-[-150%] translate-y-[150%] transition-transform duration-500 ease-out-expo group-hover/btn:translate-x-0 group-hover/btn:translate-y-0"
           />
         </span>
       )}
@@ -115,7 +115,7 @@ export function TextLink({
       className={`group/tl inline-flex items-center gap-2 font-semibold ${className}`}
       {...props}
     >
-      <span className="bg-[linear-gradient(currentColor,currentColor)] bg-size-[0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-500 ease-out-expo group-hover/tl:bg-size-[100%_1px]">
+      <span className="bg-[linear-gradient(currentColor,currentColor)] bg-size-[0%_1px] bg-bottom-left bg-no-repeat pb-0.5 transition-[background-size] duration-500 ease-out-expo group-hover/tl:bg-size-[100%_1px]">
         {children}
       </span>
       <span aria-hidden="true" className="relative flex size-4 overflow-hidden">
