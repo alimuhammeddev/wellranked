@@ -37,10 +37,6 @@ export default function PackagesPreview({ index = "02" }: { index?: string }) {
             </Reveal>
           ))}
         </div>
-
-        <p className="mt-10 text-center text-sm text-muted">
-          Meta and Google advertising spend is billed separately from your monthly package.
-        </p>
       </div>
     </section>
   );
