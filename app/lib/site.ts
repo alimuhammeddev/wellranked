@@ -35,11 +35,12 @@ export const serviceNav: NavLink[] = [
     href: "/package-section",
     description: "Simple monthly plans from Essential to Accelerator.",
   },
-  {
-    label: "Growth Support",
-    href: "/growth-support",
-    description: "Customer messages, bookings and follow-up, handled.",
-  },
+  // GROWTH-SUPPORT-DISABLED: uncomment to show Growth Support in the Services menu again.
+  // {
+  //   label: "Growth Support",
+  //   href: "/growth-support",
+  //   description: "Customer messages, bookings and follow-up, handled.",
+  // },
   {
     label: "Industries",
     href: "/industries",
@@ -61,7 +62,8 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
     links: [
       { label: "All services", href: "/services-section" },
       { label: "Growth packages", href: "/package-section" },
-      { label: "Growth Support", href: "/growth-support" },
+      // GROWTH-SUPPORT-DISABLED: uncomment to show the footer link again.
+      // { label: "Growth Support", href: "/growth-support" },
       { label: "Industries", href: "/industries" },
       { label: "Free Growth Audit", href: "/growth-audit" },
     ],

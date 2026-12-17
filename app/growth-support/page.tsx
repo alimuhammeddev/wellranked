@@ -1,3 +1,11 @@
+// GROWTH-SUPPORT-DISABLED: this page is temporarily hidden. The original code
+// is kept below, commented out. To restore it, delete the notFound() version
+// at the bottom and uncomment everything in the block. Also search the project
+// for "GROWTH-SUPPORT-DISABLED" to re-enable the nav, footer, sitemap and feed
+// links.
+import { notFound } from "next/navigation";
+
+/*
 import GrowthSupportHero from "./components/GrowthHero";
 import ProblemsSection from "./components/ProblemSection";
 import GrowthServices from "./components/GrowthServices";
@@ -36,4 +44,9 @@ export default function GrowthSupport() {
       <FinalCTA />
     </>
   );
+}
+*/
+
+export default function GrowthSupport() {
+  notFound();
 }

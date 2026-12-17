@@ -24,11 +24,12 @@ const pages = [
     path: "/growth-audit",
     description: "Explore the WellRanked growth audit.",
   },
-  {
-    title: "Growth Support",
-    path: "/growth-support",
-    description: "Discover WellRanked growth support services.",
-  },
+  // GROWTH-SUPPORT-DISABLED: uncomment to list the page in the RSS feed again.
+  // {
+  //   title: "Growth Support",
+  //   path: "/growth-support",
+  //   description: "Discover WellRanked growth support services.",
+  // },
   {
     title: "How It Works",
     path: "/how-it-works",

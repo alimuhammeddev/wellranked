@@ -10,7 +10,8 @@ const routes = [
   "/blog",
   "/contact",
   "/growth-audit",
-  "/growth-support",
+  // GROWTH-SUPPORT-DISABLED: uncomment to list the page in the sitemap again.
+  // "/growth-support",
   "/how-it-works",
   "/industries",
   "/package-section",

@@ -8,7 +8,6 @@ export type GrowthPackage = {
   bestFor: string;
   summary: string;
   description: string;
-  highlights: string[];
   features: string[];
 };
 
@@ -22,26 +21,17 @@ export const growthPackages: GrowthPackage[] = [
     featured: false,
     bestFor: "Sole traders, new businesses & small firms",
     summary:
-      "A professional website and online foundation for businesses that need to look credible and be easier to contact.",
+      "A professionally designed website and online foundation for businesses that need to look credible and be easier to find.",
     description:
-      "For businesses that need a credible website and online foundation without managing everything themselves.",
-    highlights: [
-      "Professional website",
-      "Website management",
-      "Local SEO",
-      "Google Business Profile",
-      "Business & CRM automation",
-    ],
+      "For businesses that need a credible website and Google foundation without managing everything themselves.",
     features: [
-      "Custom Website",
-      "Hosting & Maintenance",
-      "AI Website Assistant",
-      "Local SEO",
-      "Unlimited Website Updates",
-      "Google Business Profile Setup",
-      "Review Monitoring",
-      "Business & CRM automation",
-      "Monthly Performance Report",
+      "Professionally designed website",
+      "Mobile-friendly website design",
+      "Ongoing website management",
+      "Foundational Google visibility",
+      "Google Business Profile setup",
+      "Customer review management",
+      "Ongoing technical support",
     ],
   },
   {
@@ -53,33 +43,19 @@ export const growthPackages: GrowthPackage[] = [
     featured: true,
     bestFor: "Busy business owners",
     summary:
-      "Our most popular package. Your outsourced marketing department for website, SEO, Google profile, reviews, graphics and social content.",
+      "Our most popular package. Advanced SEO, AI search visibility, enquiry and booking integration, automations and lead generation, guided by a monthly strategy call.",
     description:
-      "Our most popular package for businesses that want their website, Google visibility, reviews, graphics and social content handled properly every month.",
-    highlights: [
-      "Everything in Essential",
-      "Advanced SEO",
-      "Review growth campaigns",
-      "Business & CRM automation",
-      "Lead generation",
-      "Monthly growth call",
-    ],
+      "Our most popular package for businesses that want stronger search visibility, smoother enquiries and a clear monthly growth plan.",
     features: [
-      "Everything in Essential",
-      "Local SEO",
-      "Advanced SEO",
-      "Google Profile Management",
-      "Review Growth Campaigns",
-      "Video Edit (2 Reels a month)",
-      "Creative Consultancy",
-      "Unlimited Business Graphics",
-      "2 Social Posts Per Week",
-      "Monthly Competitor Report",
-      "Seasonal Campaigns",
-      "Monthly Growth Call",
-      "Business & CRM automation",
-      "Lead Generation",
-      "Marketing Concierge Support",
+      "Everything included in the Essential",
+      "Advanced SEO and visibility",
+      "AI search visibility optimisation",
+      "Website enquiry and booking integration",
+      "Business and CRM automations",
+      "Lead generation strategies",
+      "Local competitor research and analysis",
+      "Monthly growth strategy consultation",
+      "Automatic web development updates",
     ],
   },
   {
@@ -91,29 +67,20 @@ export const growthPackages: GrowthPackage[] = [
     featured: false,
     bestFor: "Businesses ready to scale",
     summary:
-      "For businesses ready to actively generate more enquiries through ads, email campaigns, landing pages and lead follow-up systems.",
+      "For businesses ready to actively generate more leads through Google and Meta ads, email and SMS campaigns, landing pages and retargeting.",
     description:
-      "Generate more enquiries through paid campaigns, email marketing and stronger conversion systems.",
-    highlights: [
-      "Everything in Growth Partner",
-      "Meta & Google Ads management",
-      "Email marketing",
-      "Landing page optimisation",
-    ],
+      "Generate more leads through paid advertising, email and SMS campaigns, dedicated landing pages and retargeting.",
     features: [
-      "Everything in Growth Partner",
-      "Google Ads Management",
-      "Local SEO",
-      "Advanced SEO",
-      "Meta Ads Management",
-      "Video Edit (4 Reels a month)",
-      "Creative Consultancy",
-      "Business Consultancy",
-      "Email Marketing",
-      "Customer Reactivation Campaigns",
-      "Missed Call Text-Back",
-      "Business & CRM automation",
-      "Landing Page Optimisation",
+      "Everything included in the Growth Partner",
+      "Google Ads management",
+      "Meta (Facebook and Instagram) Ads management",
+      "Email marketing campaigns",
+      "SMS marketing campaigns",
+      "Dedicated campaign landing pages",
+      "Customer retargeting campaigns",
+      "Creative marketing consultations",
+      "Product and service campaign support",
+      "Priority technical and marketing support",
     ],
   },
 ];
@@ -125,56 +92,53 @@ export type ComparisonRow = {
   accelerator: boolean;
 };
 
+const all = { essential: true, growth: true, accelerator: true };
+const growthUp = { essential: false, growth: true, accelerator: true };
+const acceleratorOnly = { essential: false, growth: false, accelerator: true };
+
 export const comparisonGroups: { title: string; rows: ComparisonRow[] }[] = [
   {
     title: "Website & foundations",
     rows: [
-      { feature: "Business & CRM automation", essential: true, growth: true, accelerator: true },
-      { feature: "Custom Website", essential: true, growth: true, accelerator: true },
-      { feature: "Hosting & Maintenance", essential: true, growth: true, accelerator: true },
-      { feature: "AI Website Assistant", essential: true, growth: true, accelerator: true },
-      { feature: "Unlimited Website Updates", essential: true, growth: true, accelerator: true },
+      { feature: "Professionally designed website", ...all },
+      { feature: "Mobile-friendly website design", ...all },
+      { feature: "Ongoing website management", ...all },
+      { feature: "Ongoing technical support", ...all },
+      { feature: "Website enquiry and booking integration", ...growthUp },
+      { feature: "Automatic web development updates", ...growthUp },
+      { feature: "Dedicated campaign landing pages", ...acceleratorOnly },
     ],
   },
   {
     title: "Search & reputation",
     rows: [
-      { feature: "Google Profile Setup", essential: true, growth: true, accelerator: true },
-      { feature: "Review Monitoring", essential: true, growth: true, accelerator: true },
-      { feature: "Local SEO", essential: true, growth: true, accelerator: true },
-      { feature: "Advanced SEO", essential: false, growth: true, accelerator: true },
-      { feature: "Google Profile Management", essential: false, growth: true, accelerator: true },
-      { feature: "Review Growth Campaigns", essential: false, growth: true, accelerator: true },
+      { feature: "Foundational Google visibility", ...all },
+      { feature: "Google Business Profile setup", ...all },
+      { feature: "Customer review management", ...all },
+      { feature: "Advanced SEO and visibility", ...growthUp },
+      { feature: "AI search visibility optimisation", ...growthUp },
+      { feature: "Local competitor research and analysis", ...growthUp },
     ],
   },
   {
-    title: "Content & creative",
+    title: "Lead generation & automation",
     rows: [
-      { feature: "Video Edit (2 Reels a month)", essential: false, growth: true, accelerator: false },
-      { feature: "Video Edit (4 Reels a month)", essential: false, growth: false, accelerator: true },
-      { feature: "Creative Consultancy", essential: false, growth: true, accelerator: true },
-      { feature: "Unlimited Business Graphics", essential: false, growth: true, accelerator: true },
-      { feature: "2 Social Posts Per Week", essential: false, growth: true, accelerator: false },
-      { feature: "Seasonal Campaigns", essential: false, growth: true, accelerator: true },
+      { feature: "Business and CRM automations", ...growthUp },
+      { feature: "Lead generation strategies", ...growthUp },
+      { feature: "Google Ads management", ...acceleratorOnly },
+      { feature: "Meta (Facebook and Instagram) Ads management", ...acceleratorOnly },
+      { feature: "Email marketing campaigns", ...acceleratorOnly },
+      { feature: "SMS marketing campaigns", ...acceleratorOnly },
+      { feature: "Customer retargeting campaigns", ...acceleratorOnly },
     ],
   },
   {
     title: "Strategy & support",
     rows: [
-      { feature: "Business Consultancy", essential: false, growth: false, accelerator: true },
-      { feature: "Monthly Competitor Report", essential: false, growth: true, accelerator: true },
-      { feature: "Monthly Growth Call", essential: false, growth: true, accelerator: true },
-      { feature: "Marketing Concierge Support", essential: false, growth: true, accelerator: true },
-    ],
-  },
-  {
-    title: "Lead generation",
-    rows: [
-      { feature: "Email Marketing", essential: false, growth: false, accelerator: true },
-      { feature: "Meta & Google Ads Management", essential: false, growth: false, accelerator: true },
-      { feature: "Customer Reactivation Campaigns", essential: false, growth: false, accelerator: true },
-      { feature: "Missed Call Text-Back Setup", essential: false, growth: false, accelerator: true },
-      { feature: "Landing Page Optimisation", essential: false, growth: false, accelerator: true },
+      { feature: "Monthly growth strategy consultation", ...growthUp },
+      { feature: "Creative marketing consultations", ...acceleratorOnly },
+      { feature: "Product and service campaign support", ...acceleratorOnly },
+      { feature: "Priority technical and marketing support", ...acceleratorOnly },
     ],
   },
 ];

@@ -30,7 +30,7 @@ export default function PackagesPreview({ index = "02" }: { index?: string }) {
                 tagline={pkg.tagline}
                 price={pkg.price}
                 description={pkg.summary}
-                features={pkg.highlights}
+                features={pkg.features}
                 featured={pkg.featured}
                 cta={{ label: `Choose ${pkg.shortName}`, href: "/growth-audit" }}
               />
