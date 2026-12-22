@@ -17,6 +17,7 @@ const routes = [
   "/package-section",
   "/privacy-policy",
   "/services-section",
+  "/social-media-management",
   "/why-wellranked",
 ];
 

@@ -31,6 +31,11 @@ const pages = [
   //   description: "Discover WellRanked growth support services.",
   // },
   {
+    title: "Social Media Management",
+    path: "/social-media-management",
+    description: "Professional social media management for UK businesses from £245/month.",
+  },
+  {
     title: "How It Works",
     path: "/how-it-works",
     description: "Learn how WellRanked works.",

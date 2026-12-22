@@ -1,4 +1,5 @@
 import Reveal from "./Reveal";
+import SocialAddOn from "./SocialAddOn";
 import SectionHeading from "./ui/SectionHeading";
 import Accent from "./ui/Accent";
 import PlanCard from "./ui/PlanCard";
@@ -37,6 +38,8 @@ export default function PackagesPreview({ index = "02" }: { index?: string }) {
             </Reveal>
           ))}
         </div>
+
+        <SocialAddOn />
       </div>
     </section>
   );

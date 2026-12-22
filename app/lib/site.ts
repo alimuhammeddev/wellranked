@@ -35,6 +35,11 @@ export const serviceNav: NavLink[] = [
     href: "/package-section",
     description: "Simple monthly plans from Essential to Accelerator.",
   },
+  {
+    label: "Social Media Management",
+    href: "/social-media-management",
+    description: "Content, video and publishing from £245/month.",
+  },
   // GROWTH-SUPPORT-DISABLED: uncomment to show Growth Support in the Services menu again.
   // {
   //   label: "Growth Support",
@@ -62,6 +67,7 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
     links: [
       { label: "All services", href: "/services-section" },
       { label: "Growth packages", href: "/package-section" },
+      { label: "Social Media Management", href: "/social-media-management" },
       // GROWTH-SUPPORT-DISABLED: uncomment to show the footer link again.
       // { label: "Growth Support", href: "/growth-support" },
       { label: "Industries", href: "/industries" },

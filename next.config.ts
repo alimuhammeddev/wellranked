@@ -10,6 +10,12 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      // Short alias for WellRanked Social.
+      { source: "/social", destination: "/social-media-management", permanent: true },
+    ];
+  },
   experimental: {
     // Enables React <ViewTransition> for smooth page-to-page transitions.
     viewTransition: true,

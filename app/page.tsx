@@ -2,6 +2,7 @@ import Hero from "./components/Hero";
 import TrustSection, { CommitmentMarquee } from "./components/Trust";
 import PainSection from "./components/Pain";
 import SolutionSection from "./components/Solution";
+import SocialPromo from "./components/home/SocialPromo";
 import WhyUs from "./components/home/WhyUs";
 import Process from "./components/home/Process";
 import PackagesPreview from "./components/Packages";
@@ -28,6 +29,7 @@ export default function Home() {
       <TrustSection />
       <PainSection />
       <SolutionSection />
+      <SocialPromo />
       <WhyUs index="06" />
       <Process index="07" />
       <Insights />

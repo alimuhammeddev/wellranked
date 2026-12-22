@@ -1,4 +1,5 @@
 import Reveal from "../../components/Reveal";
+import SocialAddOn from "../../components/SocialAddOn";
 import SectionHeading from "../../components/ui/SectionHeading";
 import Accent from "../../components/ui/Accent";
 import PlanCard from "../../components/ui/PlanCard";
@@ -36,6 +37,8 @@ export default function PricingCards() {
             </Reveal>
           ))}
         </div>
+
+        <SocialAddOn />
       </div>
     </section>
   );

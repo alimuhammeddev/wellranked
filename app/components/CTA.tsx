@@ -17,6 +17,8 @@ const auditIncludes = [
 type FinalCTAProps = {
   title?: React.ReactNode;
   intro?: React.ReactNode;
+  primary?: { label: string; href: string };
+  secondary?: { label: string; href: string };
 };
 
 /** Rotating circular label: a small, crafted detail rather than a gradient blob. */
@@ -64,6 +66,8 @@ export default function FinalCTA({
       website, Google visibility and reviews.
     </>
   ),
+  primary = { label: "Book Your Free Growth Audit", href: "/growth-audit" },
+  secondary = { label: "View Packages", href: "/package-section" },
 }: FinalCTAProps) {
   return (
     <section className="bg-paper px-3 pb-3 pt-6 md:px-4 md:pb-4 md:pt-8">
@@ -98,11 +102,11 @@ export default function FinalCTA({
             </ul>
 
             <div className="flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:flex-col lg:items-stretch">
-                <ButtonLink href="/growth-audit" size="lg">
-                  Book Your Free Growth Audit
+                <ButtonLink href={primary.href} size="lg">
+                  {primary.label}
                 </ButtonLink>
-                <ButtonLink href="/package-section" variant="outline-light" size="lg">
-                  View Packages
+                <ButtonLink href={secondary.href} variant="outline-light" size="lg">
+                  {secondary.label}
                 </ButtonLink>
             </div>
           </Reveal>

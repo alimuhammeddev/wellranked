@@ -8,7 +8,11 @@ type PlanCardProps = {
   description: string;
   features: string[];
   featured?: boolean;
+  /** Label shown on the featured card. */
+  badge?: string;
   bestFor?: string;
+  /** Label in front of bestFor. */
+  bestForLabel?: string;
   cta: { label: string; href: string };
   index: number;
 };
@@ -24,7 +28,9 @@ export default function PlanCard({
   description,
   features,
   featured = false,
+  badge = "Most popular",
   bestFor,
+  bestForLabel = "Best for: ",
   cta,
   index,
 }: PlanCardProps) {
@@ -44,7 +50,7 @@ export default function PlanCard({
         </span>
         {featured && (
           <span className="rounded-full bg-sky px-3 py-1 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-ink">
-            Most popular
+            {badge}
           </span>
         )}
       </div>
@@ -71,7 +77,7 @@ export default function PlanCard({
         <p
           className={`mt-5 rounded-2xl px-4 py-3 text-sm ${featured ? "bg-white/8 text-white/80" : "bg-paper text-ink"}`}
         >
-          <span className={featured ? "text-white/50" : "text-muted"}>Best for: </span>
+          <span className={featured ? "text-white/50" : "text-muted"}>{bestForLabel}</span>
           {bestFor}
         </p>
       )}
