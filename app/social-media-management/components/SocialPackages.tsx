@@ -17,7 +17,7 @@ export default function SocialPackages() {
     <section id="packages" className="scroll-mt-24 bg-paper section-y" data-section="pricing">
       <div className="container-x">
         <SectionHeading
-          index="04"
+          index="01"
           eyebrow="Social media packages"
           title={
             <>

@@ -54,7 +54,7 @@ const samples = [
 
 export default function SocialSamples() {
   return (
-    <section className="bg-white section-y">
+    <section className="bg-paper section-y">
       <div className="container-x">
         <SectionHeading
           index="03"

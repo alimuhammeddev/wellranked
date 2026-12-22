@@ -56,7 +56,7 @@ const platforms = [
 
 export default function SocialInclusions() {
   return (
-    <section id="services" className="scroll-mt-24 bg-paper section-y">
+    <section id="services" className="scroll-mt-24 bg-white section-y">
       <div className="container-x">
         <SectionHeading
           index="02"
@@ -72,9 +72,9 @@ export default function SocialInclusions() {
         <ul className="mt-16 grid gap-4 md:mt-20 md:grid-cols-2 lg:grid-cols-3">
           {inclusions.map(({ title, description, icon: Icon }, i) => (
             <Reveal card as="li" key={title} delay={(i % 3) * 0.05} className="h-full">
-              <div className="group flex h-full flex-col rounded-[1.75rem] border border-ink/10 bg-white p-7 transition-colors duration-500 hover:border-brand md:p-8">
+              <div className="group flex h-full flex-col rounded-[1.75rem] border border-ink/10 bg-paper p-7 transition-colors duration-500 hover:border-brand md:p-8">
                 <div className="flex items-center justify-between">
-                  <span className="flex size-12 items-center justify-center rounded-full bg-mist text-brand transition-colors duration-500 group-hover:bg-brand group-hover:text-white">
+                  <span className="flex size-12 items-center justify-center rounded-full bg-white text-brand transition-colors duration-500 group-hover:bg-brand group-hover:text-white">
                     <Icon size={20} aria-hidden="true" />
                   </span>
                   <span className="text-sm tabular-nums text-muted">
@@ -88,7 +88,7 @@ export default function SocialInclusions() {
           ))}
         </ul>
 
-        <div className="card-reveal mt-6 grid gap-8 rounded-[1.75rem] bg-white p-7 md:p-10 lg:grid-cols-12 lg:items-center">
+        <div className="card-reveal mt-6 grid gap-8 rounded-[1.75rem] bg-paper p-7 md:p-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">
             <h3 className="font-display text-2xl font-semibold tracking-[-0.03em] text-ink md:text-3xl">
               The right platforms for your business
@@ -101,7 +101,7 @@ export default function SocialInclusions() {
           </div>
           <ul className="grid grid-cols-2 gap-3 lg:col-span-6">
             {platforms.map(({ name, note }) => (
-              <li key={name} className="rounded-2xl bg-paper px-5 py-4">
+              <li key={name} className="rounded-2xl bg-white px-5 py-4">
                 <p className="font-display text-lg font-semibold text-ink">{name}</p>
                 <p className="mt-0.5 text-sm text-muted">{note}</p>
               </li>

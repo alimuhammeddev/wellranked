@@ -16,7 +16,7 @@ export default function SocialIndustries() {
     <section className="bg-paper section-y">
       <div className="container-x">
         <SectionHeading
-          index="06"
+          index="05"
           eyebrow="Industries we can help"
           title={
             <>

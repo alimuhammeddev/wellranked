@@ -600,3 +600,27 @@
   }
 }
 
+
+/* ------------------------------------------------------------------ */
+/* Festive season (components/festive, toggle in lib/festive.ts)       */
+/* ------------------------------------------------------------------ */
+.santa-hat {
+  transform-origin: 20% 90%;
+  animation: hat-sway 5s ease-in-out infinite alternate;
+}
+
+@keyframes hat-sway {
+  from {
+    rotate: -18deg;
+  }
+  to {
+    rotate: -12deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .santa-hat {
+    animation: none;
+    rotate: -15deg;
+  }
+}

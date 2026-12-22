@@ -7,6 +7,8 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import logo from "./assets/logo.png";
+import SantaHat from "./festive/SantaHat";
+import { FESTIVE } from "../lib/festive";
 import { ButtonLink } from "./ui/Button";
 import { contact, primaryNav, serviceNav, socials } from "../lib/site";
 
@@ -113,6 +115,9 @@ export default function Navbar() {
               sizes="170px"
               className="h-auto w-36 md:w-[164px]"
             />
+            {FESTIVE && (
+              <SantaHat className="absolute -left-[1.5%] -top-[7%] w-[18%]" />
+            )}
           </Link>
 
           {/* Desktop navigation: a single ink pill slides to whatever is hovered, then returns to the current page. */}

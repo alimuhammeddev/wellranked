@@ -30,7 +30,7 @@ export default function SocialProcess() {
     <section className="bg-white section-y">
       <div className="container-x">
         <SectionHeading
-          index="05"
+          index="04"
           eyebrow="How it works"
           title={
             <>

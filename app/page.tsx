@@ -24,8 +24,8 @@ export default function Home() {
       <JsonLd data={createHomePageSchema(homeTitle, homeDescription)} />
       <Hero />
       <CommitmentMarquee />
-      <IndustriesGrid />
-      <PackagesPreview />
+      <PackagesPreview index="01" />
+      <IndustriesGrid index="02" />
       <TrustSection />
       <PainSection />
       <SolutionSection />
