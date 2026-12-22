@@ -15,7 +15,7 @@ export default function SocialIntegrated() {
     <section className="bg-ink section-y text-white">
       <div className="container-x grid gap-12 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-7">
-          <Eyebrow index="06" tone="light">
+          <Eyebrow index="04" tone="light">
             Optional integrated services
           </Eyebrow>
           <h2 className="split-reveal mt-6 text-display-md font-semibold">

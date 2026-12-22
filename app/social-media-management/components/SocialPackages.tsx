@@ -1,4 +1,3 @@
-import { ChevronDown } from "lucide-react";
 import Reveal from "../../components/Reveal";
 import SectionHeading from "../../components/ui/SectionHeading";
 import Accent from "../../components/ui/Accent";
@@ -7,7 +6,6 @@ import { ButtonLink } from "../../components/ui/Button";
 import {
   existingClientHref,
   socialAuditHref,
-  socialComparison,
   socialPlans,
   socialPricingNote,
 } from "../../lib/social";
@@ -51,88 +49,9 @@ export default function SocialPackages() {
           {socialPricingNote}
         </p>
 
-        {/* Full comparison */}
-        <div className="mt-20 md:mt-24">
-          <h3 className="font-display text-2xl font-semibold tracking-[-0.03em] text-ink md:text-3xl">
-            Compare monthly deliverables
-          </h3>
-
-          {/* Desktop / tablet table */}
-          <div className="card-reveal mt-8 hidden overflow-hidden rounded-[1.75rem] border border-ink/10 bg-white md:block">
-            <table className="w-full border-collapse text-left">
-              <caption className="sr-only">Social media plan comparison</caption>
-              <thead>
-                <tr className="bg-ink text-white">
-                  <th scope="col" className="px-6 py-5 text-sm font-semibold">Monthly deliverable</th>
-                  {socialPlans.map((plan) => (
-                    <th key={plan.id} scope="col" className="px-6 py-5 text-sm font-semibold">
-                      {plan.shortName}
-                      {plan.recommended && (
-                        <span className="ml-2 rounded-full bg-sky px-2 py-0.5 text-[0.62rem] font-bold uppercase tracking-[0.12em] text-ink">
-                          Recommended
-                        </span>
-                      )}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {socialComparison.map((row) => (
-                  <tr key={row.label} className="border-t border-ink/8 even:bg-paper/60">
-                    <th scope="row" className="px-6 py-4 font-medium text-ink">{row.label}</th>
-                    {row.values.map((value, i) => (
-                      <td
-                        key={i}
-                        className={`px-6 py-4 ${value === "—" || value === "Not included" ? "text-muted" : "text-ink"} ${i === 1 ? "bg-mist/50 font-medium" : ""}`}
-                      >
-                        {value === "—" ? <span aria-label="Not included">—</span> : value}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Mobile accordions with explicit counts */}
-          <div className="mt-8 space-y-3 md:hidden">
-            {socialPlans.map((plan, planIndex) => (
-              <details
-                key={plan.id}
-                className="group rounded-[1.5rem] border border-ink/10 bg-white"
-                open={plan.recommended}
-              >
-                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 [&::-webkit-details-marker]:hidden">
-                  <span>
-                    <span className="block font-display text-lg font-semibold text-ink">{plan.name}</span>
-                    <span className="text-sm text-muted">
-                      {plan.price}/month{plan.recommended ? " • Recommended" : ""}
-                    </span>
-                  </span>
-                  <ChevronDown
-                    size={20}
-                    aria-hidden="true"
-                    className="shrink-0 text-ink transition-transform duration-300 group-open:rotate-180"
-                  />
-                </summary>
-                <dl className="border-t border-ink/10 px-6 py-2">
-                  {socialComparison.map((row) => (
-                    <div key={row.label} className="flex justify-between gap-4 border-b border-ink/8 py-3 last:border-0">
-                      <dt className="text-sm text-muted">{row.label}</dt>
-                      <dd className="text-right text-sm font-medium text-ink">
-                        {row.values[planIndex] === "—" ? "Not included" : row.values[planIndex]}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </details>
-            ))}
-          </div>
-        </div>
-
         {/* Existing-client cross-sell */}
         <div
-          className="card-reveal mt-6 flex flex-col items-start justify-between gap-6 rounded-[1.75rem] bg-white p-7 md:flex-row md:items-center md:p-10"
+          className="card-reveal mt-10 flex flex-col items-start justify-between gap-6 rounded-[1.75rem] bg-white p-7 md:flex-row md:items-center md:p-10"
           data-placement="existing-client"
         >
           <div className="max-w-2xl">

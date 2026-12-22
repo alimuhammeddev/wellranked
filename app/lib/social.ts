@@ -98,25 +98,6 @@ export const socialPlans: SocialPlan[] = [
 export const socialPricingNote =
   "Original content is repurposed across agreed channels. You supply footage and approve content before it goes live. Paid ads, filming and extra production are separate unless agreed.";
 
-export type SocialComparisonRow = {
-  label: string;
-  values: [string, string, string];
-};
-
-export const socialComparison: SocialComparisonRow[] = [
-  { label: "Agreed platforms", values: ["2", "3", "4"] },
-  { label: "Core original pieces", values: ["12", "20", "20"] },
-  { label: "Short-form videos (core)", values: ["4", "12", "12"] },
-  { label: "Carousels / graphics", values: ["8", "8", "8"] },
-  { label: "Calendar, captions, publishing", values: ["Included", "Included", "Included"] },
-  { label: "Video scripts / engagement", values: ["Not included", "Agreed scope", "Agreed scope"] },
-  { label: "Long-form YouTube videos", values: ["—", "—", "4"] },
-  { label: "Additional extracted Shorts", values: ["—", "—", "4"] },
-  { label: "Monthly reporting", values: ["Summary", "Analytics", "Strategy review"] },
-  { label: "Standalone monthly price", values: ["£245", "£395", "£745"] },
-  { label: "Existing-client add-on", values: ["£225", "£365", "£695"] },
-];
-
 export const socialFaqs = [
   {
     question: "Do I need to create the content myself?",

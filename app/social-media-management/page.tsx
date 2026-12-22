@@ -6,10 +6,8 @@ import { SITE_URL, createBreadcrumbSchema, createPageMetadata } from "../seo";
 import { SOCIAL_PATH, socialAuditHref, socialFaqs, socialPlans } from "../lib/social";
 import SocialHero from "./components/SocialHero";
 import SocialInclusions from "./components/SocialInclusions";
-import SocialSamples from "./components/SocialSamples";
 import SocialPackages from "./components/SocialPackages";
 import SocialProcess from "./components/SocialProcess";
-import SocialIndustries from "./components/SocialIndustries";
 import SocialIntegrated from "./components/SocialIntegrated";
 import SocialTracking from "./components/SocialTracking";
 
@@ -70,12 +68,10 @@ export default function SocialMediaManagementPage() {
       <SocialHero />
       <SocialPackages />
       <SocialInclusions />
-      <SocialSamples />
       <SocialProcess />
-      <SocialIndustries />
       <SocialIntegrated />
       <FAQSection
-        index="07"
+        index="05"
         faqs={socialFaqs}
         title={
           <>

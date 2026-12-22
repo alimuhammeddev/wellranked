@@ -27,10 +27,10 @@ const steps = [
 
 export default function SocialProcess() {
   return (
-    <section className="bg-white section-y">
+    <section className="bg-paper section-y">
       <div className="container-x">
         <SectionHeading
-          index="04"
+          index="03"
           eyebrow="How it works"
           title={
             <>
@@ -45,7 +45,7 @@ export default function SocialProcess() {
             <Reveal card as="li" key={title} delay={i * 0.05} className="h-full">
               <div
                 className={`flex h-full flex-col rounded-[1.75rem] p-7 md:p-8 ${
-                  i === 0 ? "bg-brand text-white" : "border border-ink/10 bg-paper text-ink"
+                  i === 0 ? "bg-brand text-white" : "border border-ink/10 bg-white text-ink"
                 }`}
               >
                 <span
