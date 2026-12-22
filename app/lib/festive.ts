@@ -1,5 +1,5 @@
 /**
- * Seasonal decoration: the Santa hat on the logo. Set to false to switch it
- * off; the component can then be deleted from app/components/festive.
+ * Seasonal touches: the Santa hat on the logo and the hero greeting. Set to
+ * false to switch both off.
  */
 export const FESTIVE = true;

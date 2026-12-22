@@ -1,5 +1,7 @@
 import LeadHighlight from "./ui/LeadHighlight";
 import Link from "next/link";
+import { Snowflake } from "lucide-react";
+import { FESTIVE } from "../lib/festive";
 import { ButtonLink } from "./ui/Button";
 import SplitText from "./ui/SplitText";
 import { services } from "../lib/services";
@@ -54,6 +56,14 @@ export default function Hero() {
             </li>
           ))}
         </ul>
+
+        {FESTIVE && (
+          <p className="rise mt-8 inline-flex items-center gap-2 font-serif text-lg italic text-brand [animation-delay:900ms]">
+            <Snowflake size={15} aria-hidden="true" className="text-sky" />
+            Season&apos;s greetings from all of us at WellRanked
+            <Snowflake size={15} aria-hidden="true" className="text-sky" />
+          </p>
+        )}
       </div>
 
       {/* Everything that's included, as an index along the bottom edge */}
